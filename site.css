@@ -1,6 +1,7 @@
-:root{--ink:#2b2f36;--text:#5d6570;--mute:#8a929b;--line:#e3e6e9;--green:#1BA777;--green2:#14875f;--dark:#13171d;--dark2:#0d1014;--darkcard:#0f1217;--darkline:#262c35;--darktext:#a9b1ba}
+:root{--bg:#fff;--soft:#f3f5f7;--startbg:#13171d;--ink:#2b2f36;--text:#5d6570;--mute:#8a929b;--line:#e3e6e9;--green:#1BA777;--green2:#14875f;--dark:#13171d;--dark2:#0d1014;--darkcard:#0f1217;--darkline:#262c35;--darktext:#a9b1ba}
+html[data-theme=dark]{--bg:#0a0d10;--soft:#1a2028;--startbg:var(--green);--ink:#eef1f4;--text:#b3bcc6;--mute:#808a95;--line:#262c35;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.6}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
 .topbar{background:var(--dark);color:#fff;font-size:13.5px}
@@ -8,11 +9,11 @@ a{color:inherit;text-decoration:none}
 .t-mute{color:var(--darktext)}
 .b-green{display:inline-block;background:var(--green);color:#fff;font-weight:600;font-size:14px;padding:8px 18px;border-radius:2px;white-space:nowrap}
 .b-green:hover{background:var(--green2)}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;height:60px;gap:28px}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:24px;color:var(--ink);letter-spacing:-.3px}
 .brand img{width:30px;height:30px}
-nav{display:flex;gap:28px;font-size:14px;color:var(--text);margin-left:auto;margin-right:auto}
+nav{display:flex;gap:28px;font-size:14px;color:var(--text);margin-left:auto}
 nav a:hover,nav a.on{color:var(--green2)}
 .hero{text-align:center;padding:92px 0 40px}
 .hero h1{font-weight:300;font-size:44px;line-height:1.35;color:var(--ink);margin:0 auto 34px;max-width:760px}
@@ -21,7 +22,7 @@ nav a:hover,nav a.on{color:var(--green2)}
 .cta a.full{background:var(--green);color:#fff}
 .cta a:hover{background:var(--green);color:#fff}
 .what{display:inline-flex;align-items:center;gap:14px;margin-top:44px;color:var(--ink);font-size:14.5px}
-.what span{width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}
+.what span{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center}
 .what svg{width:20px;height:20px}
 .hills{position:relative;height:420px;margin-top:-10px}
 .hills svg{position:absolute;inset:0;width:100%;height:100%}
@@ -61,8 +62,13 @@ nav a:hover,nav a.on{color:var(--green2)}
 .step p{margin:0;font-size:14px}
 .step p a{color:var(--green2);font-weight:600}
 .start{text-align:center;padding:50px 0 90px}
-.start a{display:inline-block;background:var(--dark);color:#fff;font-weight:600;font-size:14.5px;padding:16px 64px;border-radius:2px}
-.start a:hover{background:#000}
+.start a{display:inline-block;background:var(--startbg);color:#fff;font-weight:600;font-size:14.5px;padding:16px 64px;border-radius:2px}
+.start a:hover{filter:brightness(1.15)}
+.mode{margin-left:auto;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.mode:hover{border-color:var(--green);color:var(--green2)}
+.mode svg{width:18px;height:18px}
+.mode .sun{display:none}html[data-theme=dark] .mode .sun{display:block}html[data-theme=dark] .mode .moon{display:none}
+html[data-theme=dark] .why h2,html[data-theme=dark] .road h2,html[data-theme=dark] .why p.lead a,html[data-theme=dark] .step p a,html[data-theme=dark] .step small{color:#3fcf8e}
 footer{background:var(--dark);color:var(--darktext);font-size:14px}
 .fnet{position:relative;height:170px;overflow:hidden}
 .fnet svg{position:absolute;inset:0;width:100%;height:100%}
