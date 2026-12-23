@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ドキュメント - Bitgem</title>
+<meta name="description" content="テストネットワークで Bitgem Wallet、Bitgem Miner、Bitgem のノードを試す方法。">
+<link rel="icon" type="image/png" href="/img/gem-icon-32.png">
+<link rel="stylesheet" href="/site.css?v=4">
+<link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
+<link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
+<link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://bitgem.org/zh/docs.html">
+<link rel="alternate" hreflang="es" href="https://bitgem.org/es/docs.html">
+<link rel="alternate" hreflang="ru" href="https://bitgem.org/ru/docs.html">
+<link rel="alternate" hreflang="ja" href="https://bitgem.org/ja/docs.html">
+<link rel="alternate" hreflang="ko" href="https://bitgem.org/ko/docs.html">
+<link rel="alternate" hreflang="pt" href="https://bitgem.org/pt/docs.html">
+<link rel="alternate" hreflang="fr" href="https://bitgem.org/fr/docs.html">
+<link rel="alternate" hreflang="de" href="https://bitgem.org/de/docs.html">
+<link rel="alternate" hreflang="tr" href="https://bitgem.org/tr/docs.html">
+<link rel="alternate" hreflang="vi" href="https://bitgem.org/vi/docs.html">
+<link rel="alternate" hreflang="x-default" href="https://bitgem.org/docs.html">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Bitgem テストネットワークが稼働中です。</b> <span class="t-mute">メインネットワークはまだ始まっていません。テストコインに価値はありません。</span></span><a class="b-green" href="http://testnet.bitgem.org:34480">エクスプローラーを開く</a></div></div>
+<header><div class="wrap">
+ <a class="brand" href="/ja/"><img src="/img/gem-logo-256.png" alt="">bitgem</a>
+ <nav><a href="/ja/#why">Bitgem とは</a><a href="/ja/#get">ダウンロード</a><a href="/ja/#road">ロードマップ</a><a href="/whitepaper.html">ホワイトペーパー</a><a href="http://testnet.bitgem.org:34480">エクスプローラー</a><a href="/ja/docs.html" class="on">ドキュメント</a></nav>
+ <div class="tools"><details class="lang"><summary aria-label="言語" title="言語"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span>JA</span></summary><div class="langs"><a href="/docs.html" data-l="en" lang="en">English</a><a href="/ar/docs.html" data-l="ar" lang="ar">العربية</a><a href="/id/docs.html" data-l="id" lang="id">Bahasa Indonesia</a><a href="/zh/docs.html" data-l="zh" lang="zh-Hans">简体中文</a><a href="/es/docs.html" data-l="es" lang="es">Español</a><a href="/ru/docs.html" data-l="ru" lang="ru">Русский</a><a href="/ja/docs.html" data-l="ja" lang="ja" class="on">日本語</a><a href="/ko/docs.html" data-l="ko" lang="ko">한국어</a><a href="/pt/docs.html" data-l="pt" lang="pt">Português</a><a href="/fr/docs.html" data-l="fr" lang="fr">Français</a><a href="/de/docs.html" data-l="de" lang="de">Deutsch</a><a href="/tr/docs.html" data-l="tr" lang="tr">Türkçe</a><a href="/vi/docs.html" data-l="vi" lang="vi">Tiếng Việt</a></div></details><button class="mode" id="mode" type="button" aria-label="ダークモード" title="ダークモード"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
+</div></header>
+<main class="wrap doc">
+ <aside class="toc">
+  <b>このページの内容</b>
+  <a class="on" href="#start">はじめよう</a><a href="#wallet">ウォレット</a><a href="#mining">マイニング</a><a href="#node">ノードを動かす</a><a href="#check">ダウンロードを確認する</a><a href="#faq">よくある質問</a>
+ </aside>
+ <div>
+  <h1>Bitgem ドキュメント</h1>
+  <p class="lead">テストネットワークで Bitgem を試す手順を、順を追って説明します。</p>
+  <div class="note">テストネットワークは Bitgem を試すためのものです。コインに価値はなく、メインネットワークに引き継がれることもありません。</div>
+
+  <h2 id="start">はじめよう</h2>
+  <div class="steps">
+   <div class="step"><div class="num">1</div><h3>ダウンロード</h3><p>ホームページの<a class="link" href="/ja/#get">ダウンロード</a>から、お使いのパソコンやスマートフォン向けのプログラムを選びます。</p></div>
+   <div class="step"><div class="num">2</div><h3>展開</h3><p>Windows: zip を右クリックして「すべて展開」。Linux: ファイルに <code>tar -xzf</code> を実行します。</p></div>
+   <div class="step"><div class="num">3</div><h3>起動</h3><p><b>Start on test network</b> というファイルをダブルクリックします。テストネットワークに自動で接続します。</p></div>
+  </div>
+  <p>プログラムにはまだ署名がないため、初回は Windows が警告を出すことがあります。<b>詳細情報</b>をクリックし、<b>実行</b>をクリックしてください。</p>
+
+  <h2 id="wallet">ウォレット</h2>
+  <h3>ウォレットを作る</h3>
+  <ol><li>Bitgem Wallet を起動し、<b>New wallet</b> を選びます。</li><li>アプリのパスワードを決めます。このパソコン上でウォレットをロックするためのものです。</li><li><b>リカバリーワード</b>を順番どおりに紙に書き写し、大切に保管します。</li></ol>
+  <div class="note">リカバリーワードが唯一のバックアップです。誰にもリセットできず、持っている人はコインを持ち出せます。ウェブサイトに入力したり、誰かに送ったりしないでください。</div>
+  <h3>受け取りと送金</h3>
+  <p><b>Receive</b> を開くと自分のアドレスが表示されます。テストネットワークでは <code>tgem1</code> で始まります。送るときは <b>Send</b> を開き、相手のアドレスを貼り付け、金額を入力して、ネットワーク手数料を選びます。</p>
+  <p>同じリカバリーワードで、Bitgem Wallet に表示されるほかの7つのネットワークも開けます。これらは本物のお金が動く<b>本物の</b>ネットワークです。試すときは、ごく少額だけにしてください。</p>
+
+  <h2 id="mining">マイニング</h2>
+  <ol><li>ウォレットの <b>Receive</b> から自分のアドレスをコピーします。</li><li>Bitgem Miner を起動し、<b>Paste</b> を押して、<b>Start mining</b> を押します。</li></ol>
+  <table><tr><th>ひとりで掘る</th><th>みんなで掘る</th></tr>
+   <tr><td>ブロックの報酬をすべて受け取れますが、いつ見つかるかは運しだいです。</td><td>サーバーも手数料もないプールです。ブロックごとに、直近6時間にシェアを見つけたメンバー全員に報酬が支払われます。</td></tr></table>
+  <ul><li>64-bit のパソコンと、空きメモリ約 2.5 GB が必要です。</li><li>マイニングしたコインは、さらに100ブロック後から使えます。</li><li>ノートパソコンでは、バッテリーで動いている間はマイニングが一時停止します。</li></ul>
+  <p>Linux サーバーでウィンドウなしで動かす場合:</p>
+  <pre dir="ltr">./bitgem-miner-cli --network test --address tgem1... --threads 8</pre>
+
+  <h2 id="node">ノードを動かす</h2>
+  <p>ノードはブロックチェーン全体を保持し、すべてのブロックを自分で検証します。ウォレットとマイナーにはすでにノードが含まれています。ここはノードだけを使いたい人向けです。</p>
+  <pre dir="ltr">./start-test-network.sh        # Linux
+Start on test network.cmd      # Windows</pre>
+  <p>ほかのノードがあなたのノードに接続できるようにするには、ルーターまたはファイアウォールでポート <code>34444</code> (TCP) を開きます。</p>
+
+  <h2 id="check">ダウンロードを確認する</h2>
+  <p>各リリースには、ダウンロードごとのフィンガープリントを記した <code>SHA256SUMS</code> ファイルがあります。お手元のファイルのフィンガープリントが一致すれば、公開されたものとまったく同じファイルです。</p>
+  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows-testnet.zip SHA256   # Windows
+sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
+
+  <h2 id="faq">よくある質問</h2>
+  <h3>テストコインに価値はありますか?</h3><p>いいえ。試すためだけのもので、テストネットワークはリセットされることがあります。最後のリセットは2026年12月23日で、それ以前のプログラムは接続できません。</p>
+  <h3>メインネットワークはいつ始まりますか?</h3><p>一般公開でのテストの後です。<a class="link" href="/ja/#road">ロードマップ</a>をご覧ください。</p>
+  <h3>質問はどこでできますか?</h3><p><a class="link" href="https://x.com/Bitgem_coin">X</a> または <a class="link" href="https://www.reddit.com/user/Bitgem_coin/">Reddit</a> でどうぞ。</p>
+  <div class="tip">Bitgem の関係者が、リカバリーワード、秘密鍵、アプリのパスワードを尋ねることは絶対にありません。</div>
+ </div>
+</main>
+<footer>
+ <div class="fnet"><svg viewBox="0 0 1600 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="40" x2="300" y2="18" stroke="#262c35" stroke-width="1.2"/><line x1="300" y1="18" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="90" y1="40" x2="200" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="200" y1="120" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="470" y1="110" x2="660" y2="30" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="820" y2="140" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><line x1="990" y1="20" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="1180" y1="100" x2="1380" y2="40" stroke="#262c35" stroke-width="1.2"/><line x1="1380" y1="40" x2="1540" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="1100" y2="150" stroke="#262c35" stroke-width="1.2"/><line x1="1100" y1="150" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><circle cx="90" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="90" cy="40" r="5" fill="#1BA777"/><circle cx="300" cy="18" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="300" cy="18" r="3" fill="#4a525d"/><circle cx="470" cy="110" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="470" cy="110" r="4" fill="#1BA777"/><circle cx="660" cy="30" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="660" cy="30" r="3" fill="#4a525d"/><circle cx="820" cy="140" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="820" cy="140" r="4" fill="#1BA777"/><circle cx="990" cy="20" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="990" cy="20" r="3" fill="#4a525d"/><circle cx="1180" cy="100" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1180" cy="100" r="3" fill="#4a525d"/><circle cx="1380" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1380" cy="40" r="5" fill="#1BA777"/><circle cx="1540" cy="120" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1540" cy="120" r="3" fill="#4a525d"/><circle cx="200" cy="120" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="200" cy="120" r="4" fill="#1BA777"/><circle cx="1100" cy="150" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1100" cy="150" r="4" fill="#1BA777"/></svg><a class="fbrand" href="/ja/"><img src="/img/gem-logo-256.png" alt="">bitgem</a></div>
+ <div class="wrap fmain">
+  <div class="fintro">
+   <div class="ffollow"><b>Bitgem を応援:</b><span class="b-green off" title="寄付用アドレスは、メインネットワークの開始時にお知らせします">寄付</span></div>
+   <p class="fnote">寄付用アドレスは、メインネットワークの開始時にここに掲載します。Bitgem はオープンソースで、プレマインも開発者向けの取り分もありません。</p>
+  </div>
+  <div><h4>紹介:</h4><a href="/ja/#why">Bitgem とは</a><a href="/ja/docs.html#start">はじめに</a><a href="/ja/#road">ロードマップ</a><a href="/whitepaper.html">ホワイトペーパー</a><a href="/ja/docs.html#faq">よくある質問</a></div>
+  <div><h4>Bitgem を入手:</h4><a href="/ja/#get">Bitgem Wallet</a><a href="/ja/#get">Bitgem Miner</a><a href="/ja/docs.html#node">ノードを動かす</a><a href="https://github.com/orstedgreyrat/bitgem.org/releases">すべてのダウンロード</a><a href="/ja/docs.html#check">ダウンロードを確認する</a></div>
+  <div><h4>ネットワーク:</h4><a href="http://testnet.bitgem.org:34480">エクスプローラー</a><a href="/ja/docs.html#mining">マイニング</a><a href="/ja/docs.html#wallet">ウォレットガイド</a></div>
+  <div><h4>コミュニティ:</h4><a href="https://x.com/Bitgem_coin" rel="me">X</a><a href="https://www.reddit.com/user/Bitgem_coin/" rel="me">Reddit</a></div>
+ </div>
+ <div class="fbar"><div class="wrap">
+  <div>&copy; 2026 Orsted Greyrat &middot; オープンソース。このサイトの内容は金融アドバイスではありません。</div>
+  <a class="live" href="http://testnet.bitgem.org:34480"><span class="dot"></span>テストネットワーク稼働中</a>
+ </div></div>
+</footer>
+<script>document.getElementById("mode").onclick=function(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};document.querySelectorAll(".langs a").forEach(function(a){a.onclick=function(){try{localStorage.setItem("lang",a.dataset.l)}catch(e){}}});document.addEventListener("click",function(e){var d=document.querySelector(".lang");if(d&&d.open&&!d.contains(e.target))d.open=false})</script>
+<script>(function(){var a=[].slice.call(document.querySelectorAll(".toc a"));function f(){var y=scrollY+120,c=a[0];a.forEach(function(x){var s=document.querySelector(x.getAttribute("href"));if(s&&s.offsetTop<=y)c=x});a.forEach(function(x){x.classList.toggle("on",x===c)})}addEventListener("scroll",f,{passive:true});f()})()</script>
+</body></html>
