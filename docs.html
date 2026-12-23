@@ -3,65 +3,40 @@
 <title>Docs - Bitgem</title>
 <meta name="description" content="How to try Bitgem on the test network: wallet, mining, running a node and checking downloads.">
 <link rel="icon" type="image/png" href="img/gem-icon-32.png">
+<link rel="stylesheet" href="/site.css">
 <style>
-:root{--bg:#0b0f0d;--card:#151d19;--card2:#1d2722;--ink:#eaf2ee;--mute:#9db0a6;--line:#2d3a34;--brand:#1BA777;--in:#4fd3a3;--soft:#143c2d;--warnbg:#3a2d0d;--warn:#f5d58a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,15,13,.92);backdrop-filter:blur(6px);z-index:2}
-header .wrap{display:flex;align-items:center;gap:28px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
-.brand img{width:32px;height:32px}
-nav{display:flex;gap:22px;font-size:15px;color:var(--mute);margin-left:auto}
-nav a:hover,nav a.on{color:var(--ink)}
-.btn{display:inline-block;padding:11px 20px;border-radius:8px;border:1px solid var(--line);font-weight:600;font-size:15px}
-.btn.p{background:var(--brand);border-color:var(--brand);color:#04140d}
-.doc{display:grid;grid-template-columns:220px 1fr;gap:48px;padding-top:44px;padding-bottom:70px}
+.doc{display:grid;grid-template-columns:220px 1fr;gap:48px;padding-top:50px;padding-bottom:80px}
 .doc>*{min-width:0}
-.toc{position:sticky;top:96px;align-self:start;font-size:14.5px}
+.toc{position:sticky;top:90px;align-self:start;font-size:14.5px}
 .toc b{display:block;color:var(--mute);font-size:12.5px;letter-spacing:.6px;margin:0 0 10px}
-.toc a{display:block;padding:6px 12px;border-left:2px solid var(--line);color:var(--mute)}
-.toc a.on{border-color:var(--brand);color:var(--ink);font-weight:600}
-h1{font-size:38px;margin:0 0 8px;letter-spacing:-.3px}
-.lead{color:var(--mute);font-size:17px;margin:0 0 30px}
-h2{font-size:25px;margin:44px 0 12px;padding-top:6px}
-h3{font-size:17px;margin:22px 0 6px}
-p,li{color:#c9d6cf;font-size:15.5px}
-ol,ul{padding-left:22px}li{margin:5px 0}
-code{font-family:Consolas,monospace;background:var(--card2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:14px;color:var(--ink)}
-pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;font-family:Consolas,monospace;font-size:14px;color:var(--ink);margin:10px 0 16px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 10px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.num{width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--in);font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-.step h3{margin:0 0 4px}.step p{margin:0;font-size:14.5px;color:var(--mute)}
-.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:13px 16px;font-size:14.5px;margin:14px 0}
-.tip{background:var(--soft);color:var(--in);border:1px solid #1f5a43;border-radius:10px;padding:13px 16px;font-size:14.5px;margin:14px 0}
-table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
-td,th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
-.link{color:var(--in);font-weight:600}
-footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--mute);font-size:13.5px}
-footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer .links{display:flex;gap:20px}
-@media (max-width:860px){
- nav{display:none}
- header .btn{margin-left:auto;padding:8px 14px;font-size:14px}
- .doc{grid-template-columns:1fr;gap:0;padding-top:28px;padding-bottom:50px}
- .toc{position:static;display:flex;gap:8px;overflow-x:auto;margin-bottom:22px;padding-bottom:4px}
- .toc b{display:none}
- .toc a{border:1px solid var(--line);border-radius:99px;padding:6px 13px;white-space:nowrap}
- .toc a.on{border-color:var(--brand)}
- h1{font-size:30px}
- .steps{grid-template-columns:1fr}
-}
-</style></head>
+.toc a{display:block;padding:6px 12px;border-left:2px solid var(--line);color:var(--text)}
+.toc a.on{border-color:var(--green);color:var(--green2);font-weight:600}
+.doc h1{font-size:38px;font-weight:300;color:var(--ink);margin:0 0 8px}
+.doc .lead{font-size:17px;margin:0 0 30px}
+.doc h2{font-size:25px;font-weight:400;color:var(--green2);margin:44px 0 12px;padding-top:6px}
+.doc h3{font-size:17px;color:var(--ink);margin:22px 0 6px}
+.doc p,.doc li{font-size:15.5px}
+.doc ol,.doc ul{padding-left:22px}.doc li{margin:5px 0}
+.doc code{font-family:Consolas,monospace;background:#f3f5f7;border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:14px;color:var(--ink)}
+.doc pre{background:var(--dark);color:#e6eaee;border-radius:3px;padding:14px 16px;overflow:auto;font-family:Consolas,monospace;font-size:14px;margin:10px 0 16px}
+.doc .steps{grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 10px}
+.doc .step{border:1px solid var(--line);padding:18px}
+.num{width:30px;height:30px;border-radius:50%;background:#e6f6ef;color:var(--green2);font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.doc .step h3{margin:0 0 4px}.doc .step p{margin:0;font-size:14.5px}
+.note{background:#fff7e0;color:#7a5a00;border-left:3px solid #e0a800;padding:13px 16px;font-size:14.5px;margin:14px 0}
+.tip{background:#e9f7f0;color:#11613f;border-left:3px solid var(--green);padding:13px 16px;font-size:14.5px;margin:14px 0}
+.doc table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
+.doc td,.doc th{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}.doc th{color:var(--ink);font-weight:600}
+.link{color:var(--green2);font-weight:600}
+@media (max-width:900px){.doc{grid-template-columns:1fr;gap:20px}.toc{position:static}.doc .steps{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
+<div class="topbar"><div class="wrap"><span><b>The Bitgem test network is live.</b> <span class="t-mute">The main network has not started yet; test coins have no value.</span></span><a class="b-green" href="http://testnet.bitgem.org:34480">Open the explorer</a></div></div>
 <header><div class="wrap">
- <a class="brand" href="/"><img src="img/gem-logo-256.png" alt="">Bitgem</a>
- <nav><a href="/#why">Why Bitgem</a><a href="/#get">Download</a><a href="/#road">Roadmap</a><a href="http://testnet.bitgem.org:34480">Explorer</a><a class="on" href="#">Docs</a></nav>
- <a class="btn p" href="/#get">Get the wallet</a>
+ <a class="brand" href="/"><img src="img/gem-logo-256.png" alt="">bitgem</a>
+ <nav><a href="/#why">Why Bitgem</a><a href="/#get">Download</a><a href="/#road">Roadmap</a><a href="/whitepaper.html">Whitepaper</a><a href="http://testnet.bitgem.org:34480">Explorer</a><a href="/docs.html" class="on">Docs</a></nav>
 </div></header>
-
 <main class="wrap doc">
  <aside class="toc">
   <b>ON THIS PAGE</b>
@@ -87,7 +62,7 @@ footer .links{display:flex;gap:20px}
   <div class="note">The recovery words are the only backup. Nobody can reset them, and anyone who has them can take the coins. Never type them into a website or send them to anyone.</div>
   <h3>Receive and send</h3>
   <p>Open <b>Receive</b> to see your address. On the test network it starts with <code>tgem1</code>. To send, open <b>Send</b>, paste the address of the other person, type the amount and choose the network fee.</p>
-  <p>The same recovery words also open Bitcoin, Ethereum, BNB Chain, Polygon, Base, Tron and Solana. Those are <b>real</b> networks with real money: try them only with a very small amount.</p>
+  <p>The same recovery words also open the seven other networks that Bitgem Wallet lists. Those are <b>real</b> networks with real money: try them only with a very small amount.</p>
 
   <h2 id="mining">Mining</h2>
   <ol><li>Copy your address from the wallet (<b>Receive</b>).</li><li>Start Bitgem Miner, press <b>Paste</b>, then <b>Start mining</b>.</li></ol>
@@ -115,9 +90,21 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
   <div class="tip">Nobody from Bitgem will ever ask for your recovery words, private key or app password.</div>
  </div>
 </main>
-
-<footer><div class="wrap">
- <div>&copy; Orsted Greyrat &middot; open source. Nothing on this site is financial advice.</div>
- <div class="links"><a href="/docs.html">Docs</a><a href="http://testnet.bitgem.org:34480">Explorer</a><a href="https://x.com/Bitgem_coin">X</a><a href="https://www.reddit.com/user/Bitgem_coin/">Reddit</a></div>
-</div></footer>
+<footer>
+ <div class="fnet"><svg viewBox="0 0 1600 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="40" x2="300" y2="18" stroke="#262c35" stroke-width="1.2"/><line x1="300" y1="18" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="90" y1="40" x2="200" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="200" y1="120" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="470" y1="110" x2="660" y2="30" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="820" y2="140" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><line x1="990" y1="20" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="1180" y1="100" x2="1380" y2="40" stroke="#262c35" stroke-width="1.2"/><line x1="1380" y1="40" x2="1540" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="1100" y2="150" stroke="#262c35" stroke-width="1.2"/><line x1="1100" y1="150" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><circle cx="90" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="90" cy="40" r="5" fill="#1BA777"/><circle cx="300" cy="18" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="300" cy="18" r="3" fill="#4a525d"/><circle cx="470" cy="110" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="470" cy="110" r="4" fill="#1BA777"/><circle cx="660" cy="30" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="660" cy="30" r="3" fill="#4a525d"/><circle cx="820" cy="140" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="820" cy="140" r="4" fill="#1BA777"/><circle cx="990" cy="20" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="990" cy="20" r="3" fill="#4a525d"/><circle cx="1180" cy="100" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1180" cy="100" r="3" fill="#4a525d"/><circle cx="1380" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1380" cy="40" r="5" fill="#1BA777"/><circle cx="1540" cy="120" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1540" cy="120" r="3" fill="#4a525d"/><circle cx="200" cy="120" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="200" cy="120" r="4" fill="#1BA777"/><circle cx="1100" cy="150" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1100" cy="150" r="4" fill="#1BA777"/></svg><a class="fbrand" href="/"><img src="img/gem-logo-256.png" alt="">bitgem</a></div>
+ <div class="wrap fmain">
+  <div class="fintro">
+   <div class="ffollow"><b>Support Bitgem:</b><span class="b-green off" title="The donation address is given when the main network starts">Donate</span></div>
+   <p class="fnote">The donation address is given here when the main network starts. Bitgem is open source, with no premine and no developer fund.</p>
+  </div>
+  <div><h4>Introduction:</h4><a href="/#why">Why Bitgem</a><a href="/docs.html#start">Getting started</a><a href="/#road">Roadmap</a><a href="/whitepaper.html">White paper</a><a href="/docs.html#faq">Questions</a></div>
+  <div><h4>Get Bitgem:</h4><a href="/#get">Bitgem Wallet</a><a href="/#get">Bitgem Miner</a><a href="/docs.html#node">Run a node</a><a href="https://github.com/orstedgreyrat/bitgem.org/releases">All downloads</a><a href="/docs.html#check">Check a download</a></div>
+  <div><h4>Network:</h4><a href="http://testnet.bitgem.org:34480">Explorer</a><a href="/docs.html#mining">Mining</a><a href="/docs.html#wallet">Wallet guide</a></div>
+  <div><h4>Community:</h4><a href="https://x.com/Bitgem_coin" rel="me">X</a><a href="https://www.reddit.com/user/Bitgem_coin/" rel="me">Reddit</a></div>
+ </div>
+ <div class="fbar"><div class="wrap">
+  <div>&copy; 2026 Orsted Greyrat &middot; open source. Nothing on this site is financial advice.</div>
+  <a class="live" href="http://testnet.bitgem.org:34480"><span class="dot"></span>Test network live</a>
+ </div></div>
+</footer>
 </body></html>

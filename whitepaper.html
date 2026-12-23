@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitgem: A Quantum-Resistant Peer-to-Peer Electronic Cash System</title>
+<style>
+@page{size:A4;margin:2.4cm 2.5cm 2.2cm}
+body{font-family:"Times New Roman",Times,serif;font-size:11.5pt;line-height:1.36;color:#000;max-width:16cm;margin:0 auto;text-align:justify;hyphens:auto}
+.draft{font-family:Arial,sans-serif;font-size:8pt;color:#8a5a00;border:1px solid #d9b25c;background:#fff7e0;padding:4px 8px;margin:0 0 20px;text-align:left}
+h1{font-size:15.5pt;text-align:center;margin:8px 0 14px;font-weight:bold}
+.by{text-align:center;margin:0}
+.web{text-align:center;margin:0 0 26px}
+.abs{margin:0 1.2cm 10px;font-size:10.5pt}
+h2{font-size:12pt;margin:18px 0 6px;page-break-after:avoid}
+p{margin:0 0 8px}
+.f{text-align:center;margin:10px 0 12px}
+code{font-family:"Courier New",monospace;font-size:10pt}
+pre{font-family:"Courier New",monospace;font-size:9.6pt;margin:6px 0 10px 1cm;text-align:left;line-height:1.28}
+.cols{display:flex;gap:2.2cm;margin-left:1cm}.cols pre{margin-left:0}
+figure{margin:10px 0 12px;text-align:center;page-break-inside:avoid}
+figure svg{max-width:100%}
+ol.steps{margin:0 0 8px;padding-left:24px}ol.steps li{margin:0 0 2px}
+ol.refs{font-size:10.5pt;padding-left:26px}ol.refs li{margin:0 0 5px;text-align:left}
+.webbar{font:14px/1.4 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;display:flex;justify-content:space-between;max-width:720px;margin:0 auto 28px;padding:12px 0;border-bottom:1px solid #ddd}.webbar a{color:#0e7a55;text-decoration:none}@media print{.webbar{display:none}}
+@media screen and (max-width:700px){body{padding:0 16px;text-align:left}.cols{gap:28px;margin-left:0;flex-wrap:wrap}pre{margin-left:0;overflow-x:auto}}
+</style><link rel="icon" type="image/png" href="img/gem-icon-32.png"></head>
+<body>
+<div class="webbar"><a href="/">&larr; bitgem.org</a><a href="/bitgem.pdf">Download PDF</a></div>
+
+
+<h1>Bitgem: A Quantum-Resistant Peer-to-Peer Electronic Cash System</h1>
+<p class="by">Orsted Greyrat</p>
+<p class="web">www.bitgem.org</p>
+
+<p class="abs"><b>Abstract.</b> A purely peer-to-peer version of electronic cash lets payments go directly from one party to another without a financial institution in between. Such a system is only as strong as its signatures and as open as its proof-of-work. Signatures on elliptic curves fall to a large enough quantum computer, and a proof-of-work that special machines do best leaves ordinary people out. We propose Bitgem, an electronic cash system built on signatures and proof-of-work chosen for both threats from the first block. Every coin is locked by a lattice-based signature, ML-DSA, for which no efficient quantum attack is known, and no other kind of signature is accepted. The proof-of-work, RandomX, is designed for ordinary processors. The supply is fixed at 44,000,000 coins and is issued by a smooth curve. Contracts run on the same chain and are called with the same keys. As long as honest nodes control most of the CPU power, they generate the longest chain; owners who lock coins can, in addition, make the chain final every hour, so that even an attacker with most of the CPU power cannot undo it.</p>
+
+<h2>1. Introduction</h2>
+<p>Electronic cash without a trusted third party is possible [1]. A coin is a chain of digital signatures, and the order of payments is decided by the chain with the most proof-of-work. Such a system is secure as long as no one can forge a signature and honest nodes control most of the computing power. Both conditions depend on choices made at its start, and they are hard to change once people hold coins.</p>
+<p>The usual signatures, ECDSA and Schnorr over elliptic curves, are broken by Shor's algorithm [2] on a large quantum computer, which recovers a private key from its public key. Nobody knows when such a computer will exist. When it does, coins whose public key has been revealed can be taken, and a network that must move to safe signatures needs a fork and the active move of every coin by its owner. Coins whose owners have lost their keys can never move.</p>
+<p>A proof-of-work based on a simple hash such as SHA-256 is soon computed almost entirely by special machines. The people who use the coin are then rarely the people who secure it, and a newcomer with a computer cannot take part.</p>
+<p>What is needed is an electronic cash system whose signatures resist quantum computers from the first block, and whose proof-of-work an ordinary computer can do. In this paper, we propose such a system: Bitgem, an independent chain with its own rules, its own coins and its own history, starting from block zero.</p>
+
+<h2>2. Transactions</h2>
+<p>We define an electronic coin as a chain of digital signatures. Each owner transfers the coin to the next by digitally signing a hash of the previous transaction and the address of the next owner, and adding these to the end of the coin. A payee can verify the signatures to verify the chain of ownership.</p>
+<figure>
+<svg width="560" height="186" viewBox="0 0 560 186" font-family="Times New Roman" font-size="12">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<g fill="none" stroke="#000">
+<rect x="10" y="10" width="160" height="120"/><rect x="200" y="10" width="160" height="120"/><rect x="390" y="10" width="160" height="120"/>
+<rect x="25" y="34" width="130" height="26"/><rect x="215" y="34" width="130" height="26"/><rect x="405" y="34" width="130" height="26"/>
+<rect x="25" y="88" width="130" height="26"/><rect x="215" y="88" width="130" height="26"/><rect x="405" y="88" width="130" height="26"/>
+<rect x="35" y="150" width="110" height="26"/><rect x="225" y="150" width="110" height="26"/><rect x="415" y="150" width="110" height="26"/>
+<path d="M90 60V88" marker-end="url(#a)"/><path d="M280 60V88" marker-end="url(#a)"/><path d="M470 60V88" marker-end="url(#a)"/>
+<path d="M155 101H185V47H215" marker-end="url(#a)"/><path d="M345 101H375V47H405" marker-end="url(#a)"/>
+<path d="M90 150V114" stroke-dasharray="3 3" marker-end="url(#a)"/><path d="M280 150V114" stroke-dasharray="3 3" marker-end="url(#a)"/><path d="M470 150V114" stroke-dasharray="3 3" marker-end="url(#a)"/>
+</g>
+<g text-anchor="middle">
+<text x="90" y="26">Transaction</text><text x="280" y="26">Transaction</text><text x="470" y="26">Transaction</text>
+<text x="90" y="51">Owner 1's Address</text><text x="280" y="51">Owner 2's Address</text><text x="470" y="51">Owner 3's Address</text>
+<text x="90" dx="6" y="78" font-size="11" text-anchor="start">Hash</text><text x="280" dx="6" y="78" font-size="11" text-anchor="start">Hash</text><text x="470" dx="6" y="78" font-size="11" text-anchor="start">Hash</text>
+<text x="90" y="105">Owner 0's Signature</text><text x="280" y="105">Owner 1's Signature</text><text x="470" y="105">Owner 2's Signature</text>
+<text x="90" y="167">Owner 0's Key</text><text x="280" y="167">Owner 1's Key</text><text x="470" y="167">Owner 2's Key</text>
+</g></svg>
+</figure>
+<p>An address is a version number and the SHA-256 hash [9] of an ML-DSA-44 public key [3]. The public key itself is shown only when the coin is spent, together with the signature, so a coin that has not moved reveals nothing that a quantum computer could use. A public key is 1,312 bytes and a signature 2,420 bytes. They are carried in the witness, where a byte counts for a quarter of its size.</p>
+<p>The signature covers all amounts and scripts being spent, all outputs and the lock time, under a tag of its own, so that a signature made for another coin or another purpose is never valid here. Signatures of any other kind are not part of the rules: an output that is not locked by ML-DSA, or by a script whose checks use ML-DSA, makes the block invalid. Unused version numbers are kept for later schemes, so that the signature can be replaced if ML-DSA is ever weakened, without a new coin.</p>
+<p>The problem of the payee not being able to verify that one of the owners did not double-spend the coin is solved by announcing every transaction publicly [1]: the participants agree on a single history of the order in which transactions were received, and the earliest transaction is the one that counts.</p>
+
+<h2>3. Timestamp Server</h2>
+<p>The solution starts with a timestamp server [10]. It takes a hash of a block of items to be timestamped and publishes the hash. The timestamp proves that the data must have existed at the time. Each timestamp includes the previous timestamp in its hash, forming a chain, with each additional timestamp reinforcing the ones before it.</p>
+<figure>
+<svg width="520" height="80" viewBox="0 0 520 80" font-family="Times New Roman" font-size="12">
+<defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<g fill="none" stroke="#000"><rect x="40" y="10" width="170" height="60"/><rect x="300" y="10" width="170" height="60"/>
+<rect x="55" y="36" width="45" height="22"/><rect x="110" y="36" width="45" height="22"/><rect x="315" y="36" width="45" height="22"/><rect x="370" y="36" width="45" height="22"/>
+<path d="M0 40H40" marker-end="url(#b)"/><path d="M210 40H300" marker-end="url(#b)"/><path d="M470 40H515" marker-end="url(#b)"/></g>
+<g text-anchor="middle"><text x="125" y="28">Block</text><text x="385" y="28">Block</text>
+<text x="78" y="51">Item</text><text x="133" y="51">Item</text><text x="182" y="51">...</text><text x="338" y="51">Item</text><text x="393" y="51">Item</text><text x="442" y="51">...</text>
+<text x="18" y="32" font-size="11">Hash</text><text x="255" y="32" font-size="11">Hash</text></g></svg>
+</figure>
+
+<h2>4. Proof-of-Work</h2>
+<p>To implement a distributed timestamp server on a peer-to-peer basis, we use a proof-of-work: a block is accepted only if a hash of its header lies below a target, which can only be found by trying many values of a nonce. A simple hash such as SHA-256 rewards special machines. We use instead RandomX [4], which runs random programs that need about 2 GB of memory and the features of a general-purpose processor. An ordinary CPU stays competitive with any machine built for the purpose. RandomX has secured the Monero network [11] since 2019 and has been reviewed by four independent audits.</p>
+<figure>
+<svg width="560" height="70" viewBox="0 0 560 70" font-family="Times New Roman" font-size="12">
+<g fill="none" stroke="#000"><rect x="10" y="10" width="62" height="28"/><rect x="72" y="10" width="78" height="28"/><rect x="150" y="10" width="78" height="28"/><rect x="228" y="10" width="46" height="28"/><rect x="274" y="10" width="46" height="28"/><rect x="320" y="10" width="54" height="28"/><rect x="374" y="10" width="88" height="28"/><rect x="462" y="10" width="88" height="28"/></g>
+<g text-anchor="middle"><text x="41" y="29">Version</text><text x="111" y="29">Prev Hash</text><text x="189" y="29">Merkle Root</text><text x="251" y="29">Time</text><text x="297" y="29">Bits</text><text x="347" y="29">Nonce</text><text x="418" y="29">State Root</text><text x="506" y="29">RandomX Hash</text>
+<text x="280" y="60">Proof = Blake2b(header) &lt; target</text></g></svg>
+</figure>
+<p>The header holds 112 bytes: the version, the hash of the previous block, the Merkle root of the transactions, the time, the target, the nonce and the root of the account state (section 10). They are followed by the RandomX hash of those 112 bytes, 144 bytes in all. The value compared with the target is a Blake2b hash [12] of the whole header. Checking it takes microseconds, so a node can discard a false header at almost no cost, and it computes the RandomX hash again only for headers that pass. The RandomX key changes every 7 days and depends only on the block's own time, so a header can be checked without the blocks before it.</p>
+<p>The majority decision is represented by the longest chain, which has the greatest proof-of-work effort invested in it. If a majority of CPU power is controlled by honest nodes, the honest chain will grow the fastest and outpace any competing chains.</p>
+<p>A block is found every 5 minutes on average. To keep that rate while hardware and the number of nodes change, the target is set again at every block from the last 60 blocks, about 5 hours, with newer blocks weighing more [5]. A small network sees large and sudden changes in mining power, and this lets it follow them within hours instead of weeks.</p>
+
+<h2>5. Network</h2>
+<p>The steps to run the network are as follows:</p>
+<ol class="steps">
+<li>New transactions are broadcast to all nodes.</li>
+<li>Each node collects new transactions into a block.</li>
+<li>Each node works on finding a proof-of-work for its block.</li>
+<li>When a node finds a proof-of-work, it broadcasts the block to all nodes.</li>
+<li>Nodes accept the block only if all signatures in it are valid ML-DSA signatures and its coins are not already spent.</li>
+<li>Nodes express their acceptance of the block by working on the next block in the chain, using the hash of the accepted block as the previous hash.</li>
+</ol>
+<p>Nodes always consider the chain with the most work to be the correct one and keep working on extending it. Messages are broadcast on a best effort basis; a node that misses a block will request it when it receives the next one.</p>
+<p>A miner with little power finds a block rarely. Instead of joining a pool that holds the rewards, miners can keep a share chain beside the main chain [6]. A share is a block with an easier target, found every 10 seconds. The coinbase of every share pays all miners of the last 2,160 shares, about 6 hours, in proportion to their work. When a share also meets the full target, it is a block, and it pays every member at once. There is no operator and no fee, and the rules of the chain are not changed for it.</p>
+
+<h2>6. Incentive</h2>
+<p>By convention, the first transaction in a block is a special transaction that starts a new coin owned by the creator of the block. This adds an incentive for nodes to support the network, and is the only way coins come into circulation: there is no premine and no share for any developer.</p>
+<p>At most 44,000,000 GEM will ever exist. The smallest unit is the <i>ors</i>, 0.00000001 GEM. Instead of halving every four years, the reward falls a little with every block:</p>
+<p class="f"><i>reward</i> = (44,000,000 − <i>coins issued so far</i>) / 606,624</p>
+<p>computed in whole ors and rounded down, so that every node gets the same result and the limit can never be passed. The first block pays 72.53257371 GEM. The reward halves about every 420,000 blocks, which is 4 years, without the sudden drops that halvings bring. After the first year about 7 million coins exist, after 4 years 22 million, after 20 years 42.6 million. New coins end after about 134 years.</p>
+<p>The incentive can also be funded with transaction fees. A fee is paid for the size of a transaction and written in ors per virtual byte. A transaction that waits too long can be sent again with a higher fee, replacing the first. Once new coins become few, from about the twentieth year, the incentive must come mostly from fees.</p>
+<p>The incentive may help encourage nodes to stay honest. If a greedy attacker is able to assemble more CPU power than all the honest nodes, he would have to choose between using it to defraud people by taking back his payments, or using it to generate new coins. He ought to find it more profitable to play by the rules.</p>
+
+<h2>7. Reclaiming Disk Space</h2>
+<p>Quantum-resistant signatures are large: a simple payment is about 1,070 virtual bytes, most of it the key and the signature. A block may therefore hold 2 MB at first. Every 90 days nodes look at the blocks of that period, and if more than half of them were more than 80% full, the limit grows by a tenth. It never shrinks and stops at 8 MB, so that a home computer can always keep up.</p>
+<p>Once a coin is buried under enough blocks, the signatures that spent it are no longer needed to know who owns what. Nodes keep about one year of blocks by default and discard older ones. Once a month, at the same height on every node, each node saves the list of all balances, the unspent coins and the accounts, and keeps the newest list that is at least a year old. A new node checks every header from block zero, takes such a list from any node, checks it against the commitment written in that block, and verifies every block after it. A full archive is welcome, but no node is required to keep one.</p>
+
+<h2>8. Simplified Payment Verification</h2>
+<p>It is possible to verify payments without running a full node. A user only needs to keep the block headers of the longest chain and the branch of the Merkle tree [13] that links a transaction to its block. He cannot check the transaction for himself, but by linking it to a place in the chain, he can see that a network node has accepted it, and blocks added after it further confirm that the network has accepted it.</p>
+<p>A header is 144 bytes, so one year of headers is about 15 MB. Its proof can be checked with one Blake2b hash. A light wallet that wants more certainty recomputes the RandomX hash, which needs 256 MB of memory and about 15 milliseconds per header on a desktop processor.</p>
+
+<h2>9. Combining and Splitting Value</h2>
+<p>To allow value to be split and combined, transactions contain multiple inputs and outputs. Normally there will be either a single input from a larger previous transaction or multiple inputs combining smaller amounts, and at most two outputs: one for the payment, and one returning the change, if any, back to the sender.</p>
+
+<h2>10. Contracts</h2>
+<p>A fixed supply and programmable money need not live on different chains. Next to the unspent coins, every node keeps a second part of the state: accounts, each with a balance, code and storage, run by the Ethereum Virtual Machine [8], so that contracts written for it can be used as they are.</p>
+<p>An account is the first 20 bytes of the SHA-256 hash of an ML-DSA public key; the same key owns a plain address and an account. Coins enter the account state through an output of witness version 4 that names an account or a contract. The first input of that transaction is signed with ML-DSA as any other, and its key is the caller. The witness of that input carries the call: gas limit, gas price, value and input data. Coins leave the account state through a built-in withdraw contract, and the miner pays them out as ordinary outputs in a settlement transaction, the second in the block, which every node builds again from the calls and compares byte for byte.</p>
+<p>Inside the machine no elliptic curve is trusted either. The built-in <code>ecrecover</code> always fails, and a built-in <code>mldsaVerify</code> takes its place for contracts that check signed messages. Gas is paid in GEM to the miner of the block; nothing is burnt and no one else takes a part, so the supply rule is untouched.</p>
+<p>State that only grows would in time exclude ordinary computers. Every byte that the account state keeps therefore holds a deposit of 10,000 ors, paid by the caller who adds it and returned to the caller who frees it. The deposit is locked, not spent, and stays part of the 44,000,000 coins. Work is never free either: every unit of gas costs at least 1 ors, so a block filled with computation costs its sender at least 1.5 GEM. Each block header carries the root of the state after the block, so a light client can prove a balance with a short branch, as it proves a payment with a Merkle branch.</p>
+
+<h2>11. Privacy</h2>
+<p>All transactions are public, so privacy is kept by keeping addresses separate from the identity of their owners. The public can see that someone is sending an amount to someone else, but without information linking the payment to anyone. As an additional firewall, a new address is used for every payment received and for every change. Some linking is still unavoidable with transactions of several inputs, which necessarily reveal that their inputs were owned by the same owner, and the wallet warns before it combines them. Nodes may connect through Tor [14]. The system is not anonymous: amounts and the flow of coins remain visible.</p>
+
+<h2>12. Final Checkpoints</h2>
+<p>The longest chain wins only while honest nodes control most of the CPU power. A smaller coin can meet an attacker who brings more power than all its honest nodes together, and who can then replace blocks that people have already accepted. To limit this, owners of coins may seal the chain, in the manner of Decred [15] and of Casper [7], without taking over the making of blocks.</p>
+<p>An owner locks coins in tickets of 100 GEM each, for 7 days, 30 days, 3 months or 6 months. The coins remain in his own output, which no one else can spend, and return to him in full when the lock ends. Each ticket names one of 100 validators: ordinary nodes, often a miner's computer, none of which may count for more than 5% of the weight. Every 12 blocks, one hour, is a checkpoint. When validators holding two thirds of the weight have signed it, the checkpoint is final, and nodes refuse any chain that does not contain it, however much work that chain carries.</p>
+<p>A tenth of each block's reward goes to the tickets of the validators that sealed the checkpoint. If no checkpoint is final, that tenth is never created, so the limit of 44,000,000 is never passed. A validator that signs two different blocks at one height is removed and loses its unpaid reward; no coin is ever taken. Seals take effect only once at least 5% of the coins mined so far are locked, in at least 1,000 tickets. Without them the chain does not stop: it runs on proof-of-work alone.</p>
+
+<h2>13. Calculations</h2>
+<p>We consider the scenario of an attacker trying to generate an alternate chain faster than the honest chain. The race between the honest chain and an attacker chain can be characterized as a Binomial Random Walk, as in [1]. With <i>p</i> the probability that an honest node finds the next block, <i>q</i> the probability that the attacker does, and <i>z</i> the number of blocks the recipient waits, the probability that the attacker ever catches up is:</p>
+<p class="f"><i>P</i> = 1 − Σ<sub><i>k</i>=0</sub><sup><i>z</i></sup> (λ<sup><i>k</i></sup> <i>e</i><sup>−λ</sup> / <i>k</i>!) (1 − (<i>q</i>/<i>p</i>)<sup>(<i>z</i>−<i>k</i>)</sup>),&nbsp;&nbsp;&nbsp; λ = <i>z q</i> / <i>p</i></p>
+<p>Converting to C code:</p>
+<pre>#include &lt;math.h&gt;
+double AttackerSuccess(double q, int z)
+{
+    double p = 1.0 - q, lambda = z * (q / p), sum = 1.0;
+    for (int k = 0; k &lt;= z; k++)
+    {
+        double poisson = exp(-lambda);
+        for (int i = 1; i &lt;= k; i++)
+            poisson *= lambda / i;
+        sum -= poisson * (1 - pow(q / p, z - k));
+    }
+    return sum;
+}</pre>
+<p>Running some results, we can see the probability drop off exponentially with <i>z</i>:</p>
+<div class="cols"><pre>q=0.1
+z=0   P=1.0000000
+z=1   P=0.2045873
+z=2   P=0.0509779
+z=3   P=0.0131722
+z=4   P=0.0034552
+z=5   P=0.0009137
+z=6   P=0.0002428
+z=8   P=0.0000173
+z=10  P=0.0000012</pre><pre>q=0.3
+z=0   P=1.0000000
+z=5   P=0.1773523
+z=10  P=0.0416605
+z=15  P=0.0101008
+z=20  P=0.0024804
+z=25  P=0.0006132
+z=30  P=0.0001522
+z=40  P=0.0000095
+z=50  P=0.0000006</pre></div>
+<p>Solving for P less than 0.1%, with the time at one block every 5 minutes:</p>
+<pre>q=0.10  z=5     25 minutes
+q=0.15  z=8     40 minutes
+q=0.20  z=11    55 minutes
+q=0.25  z=15    1 hour 15 minutes
+q=0.30  z=24    2 hours
+q=0.35  z=41    3 hours 25 minutes
+q=0.40  z=89    7 hours 25 minutes
+q=0.45  z=340   28 hours 20 minutes</pre>
+<p>When <i>q</i> reaches one half, no number of blocks is enough. A payment inside a final checkpoint, however, cannot be taken back at any <i>q</i>, and a checkpoint comes every hour.</p>
+
+<h2>14. Conclusion</h2>
+<p>We have proposed a system for electronic transactions without relying on trust, built for the threats it will meet over its whole life. Coins are locked by signatures that resist quantum computers from the first block, and the signature can be replaced later without a new coin. The proof-of-work is open to anyone with an ordinary processor. The supply of 44,000,000 coins is issued smoothly, to no one but those who secure the chain. Contracts run on the same chain, under the same signatures, and pay their fees to the same miners. Owners who lock coins can seal the history every hour, so that a majority of CPU power alone can no longer rewrite it. The network is robust in its simplicity. Nodes work all at once with little coordination, need not be identified, and can leave and rejoin the network at will, accepting the chain with the most work, and the last final checkpoint, as proof of what happened while they were gone.</p>
+
+<h2>References</h2>
+<ol class="refs">
+<li>S. Nakamoto, "Bitcoin: A Peer-to-Peer Electronic Cash System," https://bitcoin.org/bitcoin.pdf, 2008.</li>
+<li>P. W. Shor, "Polynomial-time algorithms for prime factorization and discrete logarithms on a quantum computer," SIAM Journal on Computing, 26(5), 1997.</li>
+<li>National Institute of Standards and Technology, "Module-Lattice-Based Digital Signature Standard," FIPS 204, 2024.</li>
+<li>tevador et al., "RandomX," https://github.com/tevador/RandomX, 2019.</li>
+<li>Zawy12, "LWMA difficulty algorithm," https://github.com/zawy12/difficulty-algorithms, 2018.</li>
+<li>F. Varia (forrestv), "P2Pool: decentralized pool mining," 2011.</li>
+<li>V. Buterin, V. Griffith, "Casper the Friendly Finality Gadget," arXiv:1710.09437, 2017.</li>
+<li>G. Wood, "Ethereum: A Secure Decentralised Generalised Transaction Ledger," 2014.</li>
+<li>National Institute of Standards and Technology, "Secure Hash Standard (SHS)," FIPS 180-4, 2015.</li>
+<li>S. Haber, W. S. Stornetta, "How to time-stamp a digital document," Journal of Cryptology, vol 3, no 2, pages 99-111, 1991.</li>
+<li>N. van Saberhagen, "CryptoNote v 2.0," 2013; The Monero Project, https://www.getmonero.org, 2014.</li>
+<li>J.-P. Aumasson, S. Neves, Z. Wilcox-O'Hearn, C. Winnerlein, "BLAKE2: simpler, smaller, fast as MD5," ACNS, 2013.</li>
+<li>R. C. Merkle, "Protocols for public key cryptosystems," In Proc. 1980 Symposium on Security and Privacy, IEEE Computer Society, pages 122-133, April 1980.</li>
+<li>R. Dingledine, N. Mathewson, P. Syverson, "Tor: The Second-Generation Onion Router," USENIX Security Symposium, 2004.</li>
+<li>Decred, "Decred: an autonomous digital currency, hybrid proof-of-work and proof-of-stake," https://decred.org, 2016.</li>
+</ol>
+</body></html>
