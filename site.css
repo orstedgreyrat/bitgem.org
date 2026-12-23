@@ -58,6 +58,7 @@ nav a:hover,nav a.on{color:var(--green2)}
 .step.now .bar{background:linear-gradient(90deg,var(--green) 50%,var(--line) 50%)}
 .step small{color:var(--green2);font-weight:700;font-size:12px;letter-spacing:.6px}
 .step.next small{color:var(--mute)}
+.step .when{display:block;font-size:13px;color:var(--mute);margin-top:2px}
 .step h3{margin:4px 0 4px;font-size:17px;color:var(--ink);font-weight:600}
 .step p{margin:0;font-size:14px}
 .step p a{color:var(--green2);font-weight:600}
