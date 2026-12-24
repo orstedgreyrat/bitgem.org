@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Документация - Bitgem</title>
-<meta name="description" content="Как попробовать Bitgem Wallet, Bitgem Miner и узел Bitgem в тестовой сети.">
+<meta name="description" content="Как пользоваться Bitgem Wallet, Bitgem Miner и узлом Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
 <link rel="stylesheet" href="/site.css?v=6">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
@@ -21,7 +21,7 @@
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>Тестовая сеть Bitgem работает.</b> <span class="t-mute">Основная сеть ещё не запущена; тестовые монеты ничего не стоят.</span></span><a class="b-green" href="/explorer/">Открыть обозреватель</a></div></div>
+<div class="topbar"><div class="wrap"><span><b>Основная сеть Bitgem работает.</b> <span class="t-mute">Дата запуска: 24 декабря 2026 г..</span></span><a class="b-green" href="/explorer/">Открыть обозреватель</a></div></div>
 <header><div class="wrap">
  <a class="brand" href="/ru/"><img src="/img/gem-logo-256.png" alt="">bitgem</a>
  <nav><a href="/ru/#why">Почему Bitgem</a><a href="/ru/#get">Скачать</a><a href="/ru/#road">Дорожная карта</a><a href="/whitepaper.html">Whitepaper</a><a href="/explorer/">Обозреватель</a><a href="/ru/docs.html" class="on">Документация</a></nav>
@@ -34,14 +34,14 @@
  </aside>
  <div>
   <h1>Документация Bitgem</h1>
-  <p class="lead">Как попробовать Bitgem в тестовой сети, шаг за шагом.</p>
-  <div class="note">Тестовая сеть нужна, чтобы попробовать Bitgem. Её монеты ничего не стоят и никогда не переходят в основную сеть.</div>
+  <p class="lead">Как пользоваться Bitgem, шаг за шагом.</p>
+  <div class="note">Bitgem - новый проект, и никто со стороны его ещё не проверял. Начинайте с небольших сумм.</div>
 
   <h2 id="start">Начало работы</h2>
   <div class="steps">
    <div class="step"><div class="num">1</div><h3>Скачайте</h3><p>Выберите программу для своего компьютера или телефона в разделе <a class="link" href="/ru/#get">Скачать</a> на главной странице.</p></div>
    <div class="step"><div class="num">2</div><h3>Распакуйте</h3><p>Windows: щёлкните zip правой кнопкой и выберите «Извлечь всё». Linux: выполните <code>tar -xzf</code> для файла.</p></div>
-   <div class="step"><div class="num">3</div><h3>Запустите</h3><p>Дважды щёлкните файл <b>Start on test network</b>. Он сам подключится к тестовой сети.</p></div>
+   <div class="step"><div class="num">3</div><h3>Запустите</h3><p>Откройте программу в папке. Она сама подключится к основной сети.</p></div>
   </div>
   <p>При первом запуске Windows может показать предупреждение, потому что программы ещё не подписаны. Нажмите <b>Подробнее</b>, затем <b>Выполнить в любом случае</b>.</p>
 
@@ -50,7 +50,7 @@
   <ol><li>Запустите Bitgem Wallet и выберите <b>New wallet</b>.</li><li>Придумайте пароль приложения. Он блокирует кошелёк на этом компьютере.</li><li>Запишите <b>слова для восстановления</b> на бумагу по порядку и храните в надёжном месте.</li></ol>
   <div class="note">Слова для восстановления - единственная резервная копия. Их никто не может сбросить, а тот, у кого они есть, может забрать монеты. Никогда не вводите их на сайтах и никому не отправляйте.</div>
   <h3>Получение и отправка</h3>
-  <p>Откройте <b>Receive</b>, чтобы увидеть свой адрес. В тестовой сети он начинается с <code>tgem1</code>. Чтобы отправить, откройте <b>Send</b>, вставьте адрес получателя, введите сумму и выберите комиссию сети.</p>
+  <p>Откройте <b>Receive</b>, чтобы увидеть свой адрес. Он начинается с <code>gem1</code>. Чтобы отправить, откройте <b>Send</b>, вставьте адрес получателя, введите сумму и выберите комиссию сети.</p>
   <p>Те же слова для восстановления открывают и семь других сетей, которые показывает Bitgem Wallet. Это <b>настоящие</b> сети с настоящими деньгами: пробуйте их только с очень маленькой суммой.</p>
 
   <h2 id="mining">Майнинг</h2>
@@ -59,22 +59,21 @@
    <tr><td>Вся награда за блок достаётся вам, но когда она придёт - вопрос удачи.</td><td>Пул без сервера и без комиссии. Каждый блок оплачивает всех участников, нашедших шару за последние 6 часов.</td></tr></table>
   <ul><li>Нужен 64-bit компьютер и около 2.5 GB свободной памяти.</li><li>Намайненные монеты можно тратить после ещё 100 блоков.</li><li>На ноутбуках майнинг приостанавливается, пока компьютер работает от батареи.</li></ul>
   <p>На сервере Linux, без окна:</p>
-  <pre dir="ltr">./bitgem-miner-cli --network test --address tgem1... --threads 8</pre>
+  <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Запустите узел</h2>
   <p>Узел хранит весь блокчейн и сам проверяет каждый блок. В кошельке и майнере он уже есть; этот раздел для тех, кому нужен только узел.</p>
-  <pre dir="ltr">./start-test-network.sh        # Linux
-Start on test network.cmd      # Windows</pre>
-  <p>Чтобы другие узлы могли подключаться к вашему, откройте порт <code>34444</code> (TCP) на роутере или в брандмауэре.</p>
+  <pre dir="ltr">./bitgemd        # Linux
+bitgemd.exe      # Windows</pre>
+  <p>Чтобы другие узлы могли подключаться к вашему, откройте порт <code>24444</code> (TCP) на роутере или в брандмауэре.</p>
 
   <h2 id="check">Проверьте загрузку</h2>
   <p>К каждому выпуску прилагается файл <code>SHA256SUMS</code> с отпечатком каждой загрузки. Если отпечаток вашего файла совпадает, значит, это именно тот файл, который был опубликован.</p>
-  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows-testnet.zip SHA256   # Windows
+  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows.zip SHA256   # Windows
 sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
 
   <h2 id="faq">Вопросы</h2>
-  <h3>Стоят ли тестовые монеты что-нибудь?</h3><p>Нет. Они нужны только для проб, а тестовую сеть могут перезапустить. Последний раз её перезапускали 23 декабря 2026 года; программы старше этой даты не подключаются.</p>
-  <h3>Когда запустится основная сеть?</h3><p>После публичного тестирования. Смотрите <a class="link" href="/ru/#road">Дорожную карту</a>.</p>
+  <h3>Стоят ли тестовые монеты что-нибудь?</h3><p>Нет. Они были нужны только для проб и не переносятся в основную сеть.</p>
   <h3>Где можно задать вопрос?</h3><p>В <a class="link" href="https://x.com/Bitgem_coin">X</a>, <a class="link" href="https://www.reddit.com/user/Bitgem_coin/">Reddit</a> или <a class="link" href="https://t.me/+_aUHSbSRYRZlNGM1">Telegram</a>.</p>
   <div class="tip">Никто из Bitgem никогда не попросит у вас слова для восстановления, закрытый ключ или пароль приложения.</div>
  </div>
@@ -83,8 +82,9 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  <div class="fnet"><svg viewBox="0 0 1600 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="40" x2="300" y2="18" stroke="#262c35" stroke-width="1.2"/><line x1="300" y1="18" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="90" y1="40" x2="200" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="200" y1="120" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="470" y1="110" x2="660" y2="30" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="820" y2="140" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><line x1="990" y1="20" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="1180" y1="100" x2="1380" y2="40" stroke="#262c35" stroke-width="1.2"/><line x1="1380" y1="40" x2="1540" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="1100" y2="150" stroke="#262c35" stroke-width="1.2"/><line x1="1100" y1="150" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><circle cx="90" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="90" cy="40" r="5" fill="#1BA777"/><circle cx="300" cy="18" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="300" cy="18" r="3" fill="#4a525d"/><circle cx="470" cy="110" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="470" cy="110" r="4" fill="#1BA777"/><circle cx="660" cy="30" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="660" cy="30" r="3" fill="#4a525d"/><circle cx="820" cy="140" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="820" cy="140" r="4" fill="#1BA777"/><circle cx="990" cy="20" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="990" cy="20" r="3" fill="#4a525d"/><circle cx="1180" cy="100" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1180" cy="100" r="3" fill="#4a525d"/><circle cx="1380" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1380" cy="40" r="5" fill="#1BA777"/><circle cx="1540" cy="120" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1540" cy="120" r="3" fill="#4a525d"/><circle cx="200" cy="120" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="200" cy="120" r="4" fill="#1BA777"/><circle cx="1100" cy="150" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1100" cy="150" r="4" fill="#1BA777"/></svg><a class="fbrand" href="/ru/"><img src="/img/gem-logo-256.png" alt="">bitgem</a></div>
  <div class="wrap fmain">
   <div class="fintro">
-   <div class="ffollow"><b>Поддержать Bitgem:</b><span class="b-green off" title="Адрес для пожертвований будет указан, когда запустится основная сеть">Пожертвовать</span></div>
-   <p class="fnote">Адрес для пожертвований появится здесь, когда запустится основная сеть. Bitgem - проект с открытым исходным кодом, без премайна и без фонда разработчиков.</p>
+   <div class="ffollow"><b>Поддержать Bitgem:</b> Пожертвовать</div>
+   <p class="fnote" dir="ltr" style="overflow-wrap:anywhere;user-select:all">gem1z26r76790fkrrkq0npf6e9w8wu4g2hy207c0j5a47p9deug42zamsvkhr82</p>
+   <p class="fnote">Bitgem - проект с открытым исходным кодом, без премайна и без фонда разработчиков.</p>
   </div>
   <div><h4>Введение:</h4><a href="/ru/#why">Почему Bitgem</a><a href="/ru/docs.html#start">Начало работы</a><a href="/ru/#road">Дорожная карта</a><a href="/whitepaper.html">Whitepaper</a><a href="/ru/docs.html#faq">Вопросы</a></div>
   <div><h4>Получить Bitgem:</h4><a href="/ru/#get">Bitgem Wallet</a><a href="/ru/#get">Bitgem Miner</a><a href="/ru/docs.html#node">Запустить узел</a><a href="https://github.com/orstedgreyrat/bitgem/releases">Все загрузки</a><a href="https://github.com/orstedgreyrat/bitgem">Исходный код</a><a href="/ru/docs.html#check">Проверить загрузку</a></div>
@@ -93,7 +93,7 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  </div>
  <div class="fbar"><div class="wrap">
   <div>&copy; 2026 Orsted Greyrat &middot; открытый исходный код. Ничто на этом сайте не является финансовой рекомендацией.</div>
-  <a class="live" href="/explorer/"><span class="dot"></span>Тестовая сеть работает</a>
+  <a class="live" href="/explorer/"><span class="dot"></span>Основная сеть работает</a>
  </div></div>
 </footer>
 <script>document.getElementById("mode").onclick=function(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};document.querySelectorAll(".langs a").forEach(function(a){a.onclick=function(){try{localStorage.setItem("lang",a.dataset.l)}catch(e){}}});document.addEventListener("click",function(e){var d=document.querySelector(".lang");if(d&&d.open&&!d.contains(e.target))d.open=false})</script>

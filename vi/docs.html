@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Docs - Bitgem</title>
-<meta name="description" content="Cách dùng thử Bitgem Wallet, Bitgem Miner và một nút Bitgem trên mạng thử nghiệm.">
+<meta name="description" content="Cách dùng Bitgem Wallet, Bitgem Miner và nút Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
 <link rel="stylesheet" href="/site.css?v=6">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
@@ -21,7 +21,7 @@
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>Mạng thử nghiệm Bitgem đang hoạt động.</b> <span class="t-mute">Mạng chính chưa bắt đầu; xu thử nghiệm không có giá trị.</span></span><a class="b-green" href="/explorer/">Mở trình khám phá</a></div></div>
+<div class="topbar"><div class="wrap"><span><b>Mạng chính của Bitgem đã hoạt động.</b> <span class="t-mute">Bắt đầu ngày 24 tháng 12, 2026.</span></span><a class="b-green" href="/explorer/">Mở trình khám phá</a></div></div>
 <header><div class="wrap">
  <a class="brand" href="/vi/"><img src="/img/gem-logo-256.png" alt="">bitgem</a>
  <nav><a href="/vi/#why">Vì sao chọn Bitgem</a><a href="/vi/#get">Tải về</a><a href="/vi/#road">Lộ trình</a><a href="/whitepaper.html">Whitepaper</a><a href="/explorer/">Trình khám phá</a><a href="/vi/docs.html" class="on">Docs</a></nav>
@@ -34,14 +34,14 @@
  </aside>
  <div>
   <h1>Bitgem docs</h1>
-  <p class="lead">Cách dùng thử Bitgem trên mạng thử nghiệm, từng bước một.</p>
-  <div class="note">Mạng thử nghiệm dùng để thử Bitgem. Xu của nó không có giá trị và không bao giờ được chuyển sang mạng chính.</div>
+  <p class="lead">Cách dùng Bitgem, từng bước một.</p>
+  <div class="note">Bitgem còn mới, và chưa có ai ngoài dự án kiểm tra. Hãy bắt đầu với số tiền nhỏ.</div>
 
   <h2 id="start">Bắt đầu</h2>
   <div class="steps">
    <div class="step"><div class="num">1</div><h3>Tải về</h3><p>Chọn chương trình cho máy tính hoặc điện thoại của bạn ở phần <a class="link" href="/vi/#get">Tải về</a> trên trang chủ.</p></div>
    <div class="step"><div class="num">2</div><h3>Giải nén</h3><p>Windows: nhấp chuột phải vào tệp zip, chọn Extract All. Linux: chạy <code>tar -xzf</code> với tệp.</p></div>
-   <div class="step"><div class="num">3</div><h3>Khởi động</h3><p>Nhấp đúp vào tệp <b>Start on test network</b>. Nó tự kết nối với mạng thử nghiệm.</p></div>
+   <div class="step"><div class="num">3</div><h3>Khởi động</h3><p>Mở chương trình trong thư mục. Nó tự kết nối với mạng chính.</p></div>
   </div>
   <p>Lần đầu Windows có thể cảnh báo, vì các chương trình chưa được ký. Hãy nhấp <b>Thông tin khác</b>, rồi nhấp <b>Vẫn chạy</b>.</p>
 
@@ -50,7 +50,7 @@
   <ol><li>Mở Bitgem Wallet và chọn <b>New wallet</b>.</li><li>Chọn một mật khẩu ứng dụng. Nó khóa ví trên máy tính này.</li><li>Viết các <b>từ khôi phục</b> ra giấy, đúng thứ tự, và cất giữ cẩn thận.</li></ol>
   <div class="note">Các từ khôi phục là bản sao lưu duy nhất. Không ai có thể đặt lại chúng, và bất kỳ ai có chúng đều có thể lấy xu. Đừng bao giờ nhập chúng vào trang web hay gửi cho ai.</div>
   <h3>Nhận và gửi</h3>
-  <p>Mở <b>Receive</b> để xem địa chỉ của bạn. Trên mạng thử nghiệm, địa chỉ bắt đầu bằng <code>tgem1</code>. Để gửi, mở <b>Send</b>, dán địa chỉ của người nhận, nhập số lượng và chọn phí mạng.</p>
+  <p>Mở <b>Receive</b> để xem địa chỉ của bạn. Địa chỉ bắt đầu bằng <code>gem1</code>. Để gửi, mở <b>Send</b>, dán địa chỉ của người nhận, nhập số lượng và chọn phí mạng.</p>
   <p>Cùng các từ khôi phục đó cũng mở được bảy mạng khác mà Bitgem Wallet liệt kê. Đó là các mạng <b>thật</b> với tiền thật: chỉ thử với số tiền rất nhỏ.</p>
 
   <h2 id="mining">Đào tiền</h2>
@@ -59,22 +59,21 @@
    <tr><td>Toàn bộ phần thưởng của một khối thuộc về bạn, nhưng khi nào có là do may mắn.</td><td>Một pool không cần máy chủ và không mất phí. Mỗi khối trả cho mọi thành viên đã tìm được một phần (share) trong 6 giờ qua.</td></tr></table>
   <ul><li>Cần máy tính 64-bit và khoảng 2.5 GB bộ nhớ trống.</li><li>Xu đã đào có thể tiêu sau 100 khối nữa.</li><li>Trên laptop, việc đào sẽ tạm dừng khi máy chạy bằng pin.</li></ul>
   <p>Trên máy chủ Linux, không có cửa sổ:</p>
-  <pre dir="ltr">./bitgem-miner-cli --network test --address tgem1... --threads 8</pre>
+  <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Chạy một nút</h2>
   <p>Một nút lưu toàn bộ chuỗi khối và tự kiểm tra từng khối. Ví và thợ đào đã có sẵn một nút; phần này dành cho người chỉ muốn chạy nút.</p>
-  <pre dir="ltr">./start-test-network.sh        # Linux
-Start on test network.cmd      # Windows</pre>
-  <p>Để các nút khác kết nối được với nút của bạn, hãy mở cổng <code>34444</code> (TCP) trên bộ định tuyến hoặc tường lửa.</p>
+  <pre dir="ltr">./bitgemd        # Linux
+bitgemd.exe      # Windows</pre>
+  <p>Để các nút khác kết nối được với nút của bạn, hãy mở cổng <code>24444</code> (TCP) trên bộ định tuyến hoặc tường lửa.</p>
 
   <h2 id="check">Kiểm tra bản tải</h2>
   <p>Mỗi bản phát hành có một tệp <code>SHA256SUMS</code> chứa dấu vân tay của từng bản tải. Nếu dấu vân tay của tệp bạn giống nhau, đó chính xác là tệp đã được công bố.</p>
-  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows-testnet.zip SHA256   # Windows
+  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows.zip SHA256   # Windows
 sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
 
   <h2 id="faq">Câu hỏi</h2>
-  <h3>Xu thử nghiệm có giá trị gì không?</h3><p>Không. Chúng chỉ để thử, và mạng thử nghiệm có thể được khởi động lại. Lần khởi động lại gần nhất là ngày 23 tháng 12 năm 2026; các chương trình trước ngày đó sẽ không kết nối được.</p>
-  <h3>Khi nào mạng chính bắt đầu?</h3><p>Sau giai đoạn thử nghiệm công khai. Xem <a class="link" href="/vi/#road">Lộ trình</a>.</p>
+  <h3>Xu thử nghiệm có giá trị gì không?</h3><p>Không. Chúng chỉ để thử, và không chuyển sang mạng chính.</p>
   <h3>Tôi có thể hỏi ở đâu?</h3><p>Trên <a class="link" href="https://x.com/Bitgem_coin">X</a>, <a class="link" href="https://www.reddit.com/user/Bitgem_coin/">Reddit</a> hoặc <a class="link" href="https://t.me/+_aUHSbSRYRZlNGM1">Telegram</a>.</p>
   <div class="tip">Không ai từ Bitgem sẽ bao giờ hỏi từ khôi phục, khóa riêng hay mật khẩu ứng dụng của bạn.</div>
  </div>
@@ -83,8 +82,9 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  <div class="fnet"><svg viewBox="0 0 1600 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="40" x2="300" y2="18" stroke="#262c35" stroke-width="1.2"/><line x1="300" y1="18" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="90" y1="40" x2="200" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="200" y1="120" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="470" y1="110" x2="660" y2="30" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="820" y2="140" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><line x1="990" y1="20" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="1180" y1="100" x2="1380" y2="40" stroke="#262c35" stroke-width="1.2"/><line x1="1380" y1="40" x2="1540" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="1100" y2="150" stroke="#262c35" stroke-width="1.2"/><line x1="1100" y1="150" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><circle cx="90" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="90" cy="40" r="5" fill="#1BA777"/><circle cx="300" cy="18" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="300" cy="18" r="3" fill="#4a525d"/><circle cx="470" cy="110" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="470" cy="110" r="4" fill="#1BA777"/><circle cx="660" cy="30" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="660" cy="30" r="3" fill="#4a525d"/><circle cx="820" cy="140" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="820" cy="140" r="4" fill="#1BA777"/><circle cx="990" cy="20" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="990" cy="20" r="3" fill="#4a525d"/><circle cx="1180" cy="100" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1180" cy="100" r="3" fill="#4a525d"/><circle cx="1380" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1380" cy="40" r="5" fill="#1BA777"/><circle cx="1540" cy="120" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1540" cy="120" r="3" fill="#4a525d"/><circle cx="200" cy="120" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="200" cy="120" r="4" fill="#1BA777"/><circle cx="1100" cy="150" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1100" cy="150" r="4" fill="#1BA777"/></svg><a class="fbrand" href="/vi/"><img src="/img/gem-logo-256.png" alt="">bitgem</a></div>
  <div class="wrap fmain">
   <div class="fintro">
-   <div class="ffollow"><b>Ủng hộ Bitgem:</b><span class="b-green off" title="Địa chỉ quyên góp sẽ được công bố khi mạng chính bắt đầu">Quyên góp</span></div>
-   <p class="fnote">Địa chỉ quyên góp sẽ được đăng ở đây khi mạng chính bắt đầu. Bitgem là mã nguồn mở, không đào trước và không có quỹ cho nhà phát triển.</p>
+   <div class="ffollow"><b>Ủng hộ Bitgem:</b> Quyên góp</div>
+   <p class="fnote" dir="ltr" style="overflow-wrap:anywhere;user-select:all">gem1z26r76790fkrrkq0npf6e9w8wu4g2hy207c0j5a47p9deug42zamsvkhr82</p>
+   <p class="fnote">Bitgem là mã nguồn mở, không đào trước và không có quỹ cho nhà phát triển.</p>
   </div>
   <div><h4>Giới thiệu:</h4><a href="/vi/#why">Vì sao chọn Bitgem</a><a href="/vi/docs.html#start">Bắt đầu</a><a href="/vi/#road">Lộ trình</a><a href="/whitepaper.html">Whitepaper</a><a href="/vi/docs.html#faq">Câu hỏi</a></div>
   <div><h4>Lấy Bitgem:</h4><a href="/vi/#get">Bitgem Wallet</a><a href="/vi/#get">Bitgem Miner</a><a href="/vi/docs.html#node">Chạy một nút</a><a href="https://github.com/orstedgreyrat/bitgem/releases">Tất cả bản tải</a><a href="https://github.com/orstedgreyrat/bitgem">Mã nguồn</a><a href="/vi/docs.html#check">Kiểm tra bản tải</a></div>
@@ -93,7 +93,7 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  </div>
  <div class="fbar"><div class="wrap">
   <div>&copy; 2026 Orsted Greyrat &middot; mã nguồn mở. Không nội dung nào trên trang này là lời khuyên tài chính.</div>
-  <a class="live" href="/explorer/"><span class="dot"></span>Mạng thử nghiệm đang chạy</a>
+  <a class="live" href="/explorer/"><span class="dot"></span>Mạng chính đang hoạt động</a>
  </div></div>
 </footer>
 <script>document.getElementById("mode").onclick=function(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};document.querySelectorAll(".langs a").forEach(function(a){a.onclick=function(){try{localStorage.setItem("lang",a.dataset.l)}catch(e){}}});document.addEventListener("click",function(e){var d=document.querySelector(".lang");if(d&&d.open&&!d.contains(e.target))d.open=false})</script>

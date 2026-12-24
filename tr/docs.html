@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Docs - Bitgem</title>
-<meta name="description" content="Test ağında Bitgem Wallet, Bitgem Miner ve bir Bitgem düğümünü nasıl deneyeceğiniz.">
+<meta name="description" content="Bitgem Wallet, Bitgem Miner ve Bitgem düğümü nasıl kullanılır.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
 <link rel="stylesheet" href="/site.css?v=6">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
@@ -21,7 +21,7 @@
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>Bitgem test ağı yayında.</b> <span class="t-mute">Ana ağ henüz başlamadı; test paralarının hiçbir değeri yoktur.</span></span><a class="b-green" href="/explorer/">Gezgini aç</a></div></div>
+<div class="topbar"><div class="wrap"><span><b>Bitgem ana ağı çalışıyor.</b> <span class="t-mute">Başlangıç: 24 Aralık 2026.</span></span><a class="b-green" href="/explorer/">Gezgini aç</a></div></div>
 <header><div class="wrap">
  <a class="brand" href="/tr/"><img src="/img/gem-logo-256.png" alt="">bitgem</a>
  <nav><a href="/tr/#why">Neden Bitgem</a><a href="/tr/#get">İndir</a><a href="/tr/#road">Yol haritası</a><a href="/whitepaper.html">Whitepaper</a><a href="/explorer/">Gezgin</a><a href="/tr/docs.html" class="on">Docs</a></nav>
@@ -34,14 +34,14 @@
  </aside>
  <div>
   <h1>Bitgem docs</h1>
-  <p class="lead">Bitgem'i test ağında adım adım nasıl deneyeceğiniz.</p>
-  <div class="note">Test ağı, Bitgem'i denemek içindir. Paralarının değeri yoktur ve ana ağa asla aktarılmaz.</div>
+  <p class="lead">Adım adım Bitgem kullanımı.</p>
+  <div class="note">Bitgem yenidir ve henüz proje dışından kimse incelemedi. Küçük tutarlarla başlayın.</div>
 
   <h2 id="start">Başlarken</h2>
   <div class="steps">
    <div class="step"><div class="num">1</div><h3>İndirin</h3><p>Ana sayfadaki <a class="link" href="/tr/#get">İndir</a> bölümünden bilgisayarınız veya telefonunuz için programı seçin.</p></div>
    <div class="step"><div class="num">2</div><h3>Arşivden çıkarın</h3><p>Windows: zip dosyasına sağ tıklayın, Tümünü ayıkla. Linux: dosyaya <code>tar -xzf</code> uygulayın.</p></div>
-   <div class="step"><div class="num">3</div><h3>Başlatın</h3><p><b>Start on test network</b> dosyasına çift tıklayın. Test ağına kendiliğinden bağlanır.</p></div>
+   <div class="step"><div class="num">3</div><h3>Başlatın</h3><p>Klasördeki programı açın. Ana ağa kendiliğinden bağlanır.</p></div>
   </div>
   <p>Programlar henüz imzalı olmadığı için Windows ilk seferde uyarı verebilir. <b>Daha fazla bilgi</b>'ye, ardından <b>Yine de çalıştır</b>'a tıklayın.</p>
 
@@ -50,7 +50,7 @@
   <ol><li>Bitgem Wallet'ı başlatın ve <b>New wallet</b>'ı seçin.</li><li>Bir uygulama parolası seçin. Cüzdanı bu bilgisayarda kilitler.</li><li><b>Kurtarma sözcüklerini</b> sırasıyla kâğıda yazın ve güvenli bir yerde saklayın.</li></ol>
   <div class="note">Kurtarma sözcükleri tek yedektir. Kimse onları sıfırlayamaz ve onlara sahip olan herkes paraları alabilir. Onları asla bir web sitesine yazmayın ve kimseye göndermeyin.</div>
   <h3>Alma ve gönderme</h3>
-  <p>Adresinizi görmek için <b>Receive</b>'i açın. Test ağında adres <code>tgem1</code> ile başlar. Göndermek için <b>Send</b>'i açın, karşı tarafın adresini yapıştırın, tutarı yazın ve ağ ücretini seçin.</p>
+  <p>Adresinizi görmek için <b>Receive</b>'i açın. Adres <code>gem1</code> ile başlar. Göndermek için <b>Send</b>'i açın, karşı tarafın adresini yapıştırın, tutarı yazın ve ağ ücretini seçin.</p>
   <p>Aynı kurtarma sözcükleri, Bitgem Wallet'ın listelediği diğer yedi ağı da açar. Bunlar gerçek parayla çalışan <b>gerçek</b> ağlardır: yalnızca çok küçük bir tutarla deneyin.</p>
 
   <h2 id="mining">Madencilik</h2>
@@ -59,22 +59,21 @@
    <tr><td>Bir bloğun tüm ödülü sizindir, ama ne zaman geleceği şansa bağlıdır.</td><td>Sunucusuz ve ücretsiz bir havuz. Her blok, son 6 saatte bir pay bulan tüm üyelere ödeme yapar.</td></tr></table>
   <ul><li>64-bit bir bilgisayar ve yaklaşık 2.5 GB boş bellek gerekir.</li><li>Madenciliği yapılan paralar 100 blok daha geçtikten sonra harcanabilir.</li><li>Dizüstü bilgisayarlarda, bilgisayar pille çalışırken madencilik duraklar.</li></ul>
   <p>Pencere olmadan, bir Linux sunucuda:</p>
-  <pre dir="ltr">./bitgem-miner-cli --network test --address tgem1... --threads 8</pre>
+  <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Düğüm çalıştırın</h2>
   <p>Bir düğüm tüm blok zincirini saklar ve her bloğu kendisi doğrular. Cüzdan ve madenci zaten bir düğümle gelir; bu bölüm yalnızca düğümü isteyenler içindir.</p>
-  <pre dir="ltr">./start-test-network.sh        # Linux
-Start on test network.cmd      # Windows</pre>
-  <p>Diğer düğümlerin sizinkine bağlanabilmesi için yönlendiricinizde veya güvenlik duvarınızda <code>34444</code> (TCP) portunu açın.</p>
+  <pre dir="ltr">./bitgemd        # Linux
+bitgemd.exe      # Windows</pre>
+  <p>Diğer düğümlerin sizinkine bağlanabilmesi için yönlendiricinizde veya güvenlik duvarınızda <code>24444</code> (TCP) portunu açın.</p>
 
   <h2 id="check">İndirmeyi kontrol edin</h2>
   <p>Her sürümde, her indirmenin parmak izini içeren bir <code>SHA256SUMS</code> dosyası bulunur. Dosyanızın parmak izi aynıysa, dosya yayımlanan dosyanın aynısıdır.</p>
-  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows-testnet.zip SHA256   # Windows
+  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows.zip SHA256   # Windows
 sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
 
   <h2 id="faq">Sorular</h2>
-  <h3>Test paralarının bir değeri var mı?</h3><p>Hayır. Yalnızca denemek içindir ve test ağı yeniden başlatılabilir. En son 23 Aralık 2026'da yeniden başlatıldı; bu tarihten önceki programlar bağlanmaz.</p>
-  <h3>Ana ağ ne zaman başlıyor?</h3><p>Herkese açık testlerden sonra. <a class="link" href="/tr/#road">Yol haritası</a>'na bakın.</p>
+  <h3>Test paralarının bir değeri var mı?</h3><p>Hayır. Yalnızca denemek içindi ve ana ağa taşınmaz.</p>
   <h3>Nereden sorabilirim?</h3><p><a class="link" href="https://x.com/Bitgem_coin">X</a>, <a class="link" href="https://www.reddit.com/user/Bitgem_coin/">Reddit</a> veya <a class="link" href="https://t.me/+_aUHSbSRYRZlNGM1">Telegram</a> üzerinden.</p>
   <div class="tip">Bitgem'den hiç kimse sizden kurtarma sözcüklerinizi, özel anahtarınızı veya uygulama parolanızı asla istemez.</div>
  </div>
@@ -83,8 +82,9 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  <div class="fnet"><svg viewBox="0 0 1600 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="40" x2="300" y2="18" stroke="#262c35" stroke-width="1.2"/><line x1="300" y1="18" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="90" y1="40" x2="200" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="200" y1="120" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="470" y1="110" x2="660" y2="30" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="820" y2="140" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><line x1="990" y1="20" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="1180" y1="100" x2="1380" y2="40" stroke="#262c35" stroke-width="1.2"/><line x1="1380" y1="40" x2="1540" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="1100" y2="150" stroke="#262c35" stroke-width="1.2"/><line x1="1100" y1="150" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><circle cx="90" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="90" cy="40" r="5" fill="#1BA777"/><circle cx="300" cy="18" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="300" cy="18" r="3" fill="#4a525d"/><circle cx="470" cy="110" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="470" cy="110" r="4" fill="#1BA777"/><circle cx="660" cy="30" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="660" cy="30" r="3" fill="#4a525d"/><circle cx="820" cy="140" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="820" cy="140" r="4" fill="#1BA777"/><circle cx="990" cy="20" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="990" cy="20" r="3" fill="#4a525d"/><circle cx="1180" cy="100" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1180" cy="100" r="3" fill="#4a525d"/><circle cx="1380" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1380" cy="40" r="5" fill="#1BA777"/><circle cx="1540" cy="120" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1540" cy="120" r="3" fill="#4a525d"/><circle cx="200" cy="120" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="200" cy="120" r="4" fill="#1BA777"/><circle cx="1100" cy="150" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1100" cy="150" r="4" fill="#1BA777"/></svg><a class="fbrand" href="/tr/"><img src="/img/gem-logo-256.png" alt="">bitgem</a></div>
  <div class="wrap fmain">
   <div class="fintro">
-   <div class="ffollow"><b>Bitgem'i destekle:</b><span class="b-green off" title="Bağış adresi ana ağ başladığında verilecek">Bağış yap</span></div>
-   <p class="fnote">Bağış adresi, ana ağ başladığında burada verilecek. Bitgem açık kaynaklıdır; ön madencilik ve geliştirici fonu yoktur.</p>
+   <div class="ffollow"><b>Bitgem'i destekle:</b> Bağış yap</div>
+   <p class="fnote" dir="ltr" style="overflow-wrap:anywhere;user-select:all">gem1z26r76790fkrrkq0npf6e9w8wu4g2hy207c0j5a47p9deug42zamsvkhr82</p>
+   <p class="fnote">Bitgem açık kaynaklıdır; ön madencilik ve geliştirici fonu yoktur.</p>
   </div>
   <div><h4>Giriş:</h4><a href="/tr/#why">Neden Bitgem</a><a href="/tr/docs.html#start">Başlarken</a><a href="/tr/#road">Yol haritası</a><a href="/whitepaper.html">Whitepaper</a><a href="/tr/docs.html#faq">Sorular</a></div>
   <div><h4>Bitgem'i edin:</h4><a href="/tr/#get">Bitgem Wallet</a><a href="/tr/#get">Bitgem Miner</a><a href="/tr/docs.html#node">Düğüm çalıştır</a><a href="https://github.com/orstedgreyrat/bitgem/releases">Tüm indirmeler</a><a href="https://github.com/orstedgreyrat/bitgem">Kaynak kodu</a><a href="/tr/docs.html#check">İndirmeyi kontrol et</a></div>
@@ -93,7 +93,7 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  </div>
  <div class="fbar"><div class="wrap">
   <div>&copy; 2026 Orsted Greyrat &middot; açık kaynak. Bu sitedeki hiçbir şey finansal tavsiye değildir.</div>
-  <a class="live" href="/explorer/"><span class="dot"></span>Test ağı yayında</a>
+  <a class="live" href="/explorer/"><span class="dot"></span>Ana ağ çalışıyor</a>
  </div></div>
 </footer>
 <script>document.getElementById("mode").onclick=function(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};document.querySelectorAll(".langs a").forEach(function(a){a.onclick=function(){try{localStorage.setItem("lang",a.dataset.l)}catch(e){}}});document.addEventListener("click",function(e){var d=document.querySelector(".lang");if(d&&d.open&&!d.contains(e.target))d.open=false})</script>

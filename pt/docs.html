@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Documentação - Bitgem</title>
-<meta name="description" content="Como testar o Bitgem Wallet, o Bitgem Miner e um nó Bitgem na rede de testes.">
+<meta name="description" content="Como usar o Bitgem Wallet, o Bitgem Miner e um nó do Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
 <link rel="stylesheet" href="/site.css?v=6">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
@@ -21,7 +21,7 @@
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>A rede de testes do Bitgem está no ar.</b> <span class="t-mute">A rede principal ainda não começou; as moedas de teste não têm valor.</span></span><a class="b-green" href="/explorer/">Abrir o explorador</a></div></div>
+<div class="topbar"><div class="wrap"><span><b>A rede principal do Bitgem está no ar.</b> <span class="t-mute">Começou em 24 de dezembro de 2026.</span></span><a class="b-green" href="/explorer/">Abrir o explorador</a></div></div>
 <header><div class="wrap">
  <a class="brand" href="/pt/"><img src="/img/gem-logo-256.png" alt="">bitgem</a>
  <nav><a href="/pt/#why">Por que Bitgem</a><a href="/pt/#get">Baixar</a><a href="/pt/#road">Roteiro</a><a href="/whitepaper.html">Whitepaper</a><a href="/explorer/">Explorador</a><a href="/pt/docs.html" class="on">Documentação</a></nav>
@@ -34,14 +34,14 @@
  </aside>
  <div>
   <h1>Documentação do Bitgem</h1>
-  <p class="lead">Como testar o Bitgem na rede de testes, passo a passo.</p>
-  <div class="note">A rede de testes serve para experimentar o Bitgem. As moedas dela não têm valor e nunca passam para a rede principal.</div>
+  <p class="lead">Como usar o Bitgem, passo a passo.</p>
+  <div class="note">O Bitgem é novo, e ninguém de fora do projeto o revisou ainda. Comece com valores pequenos.</div>
 
   <h2 id="start">Primeiros passos</h2>
   <div class="steps">
    <div class="step"><div class="num">1</div><h3>Baixe</h3><p>Escolha o programa para o seu computador ou celular na parte <a class="link" href="/pt/#get">Baixar</a> da página inicial.</p></div>
    <div class="step"><div class="num">2</div><h3>Descompacte</h3><p>Windows: clique com o botão direito no zip e escolha Extrair Tudo. Linux: use <code>tar -xzf</code> no arquivo.</p></div>
-   <div class="step"><div class="num">3</div><h3>Inicie</h3><p>Dê dois cliques no arquivo <b>Start on test network</b>. Ele se conecta sozinho à rede de testes.</p></div>
+   <div class="step"><div class="num">3</div><h3>Inicie</h3><p>Abra o programa na pasta. Ele se conecta sozinho à rede principal.</p></div>
   </div>
   <p>O Windows pode exibir um aviso na primeira vez, porque os programas ainda não são assinados. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p>
 
@@ -50,7 +50,7 @@
   <ol><li>Abra o Bitgem Wallet e escolha <b>New wallet</b>.</li><li>Escolha uma senha do app. Ela bloqueia a carteira neste computador.</li><li>Anote as <b>palavras de recuperação</b> em papel, na ordem, e guarde-as em segurança.</li></ol>
   <div class="note">As palavras de recuperação são o único backup. Ninguém pode redefini-las, e quem as tiver pode levar as moedas. Nunca as digite em um site nem as envie a ninguém.</div>
   <h3>Receber e enviar</h3>
-  <p>Abra <b>Receive</b> para ver o seu endereço. Na rede de testes ele começa com <code>tgem1</code>. Para enviar, abra <b>Send</b>, cole o endereço da outra pessoa, digite o valor e escolha a taxa da rede.</p>
+  <p>Abra <b>Receive</b> para ver o seu endereço. Ele começa com <code>gem1</code>. Para enviar, abra <b>Send</b>, cole o endereço da outra pessoa, digite o valor e escolha a taxa da rede.</p>
   <p>As mesmas palavras de recuperação também abrem as outras sete redes que o Bitgem Wallet mostra. Essas são redes <b>reais</b>, com dinheiro de verdade: teste-as apenas com um valor bem pequeno.</p>
 
   <h2 id="mining">Mineração</h2>
@@ -59,22 +59,21 @@
    <tr><td>Toda a recompensa de um bloco é sua, mas quando ela chega depende da sorte.</td><td>Um pool sem servidor e sem taxa. Cada bloco paga todos os membros que encontraram uma parte nas últimas 6 horas.</td></tr></table>
   <ul><li>Precisa de um computador de 64-bit e de cerca de 2.5 GB de memória livre.</li><li>As moedas mineradas podem ser gastas após mais 100 blocos.</li><li>Em notebooks, a mineração pausa enquanto o computador usa a bateria.</li></ul>
   <p>Em um servidor Linux, sem janela:</p>
-  <pre dir="ltr">./bitgem-miner-cli --network test --address tgem1... --threads 8</pre>
+  <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Rodar um nó</h2>
   <p>Um nó guarda toda a blockchain e confere cada bloco por conta própria. A carteira e o minerador já trazem um; esta parte é para quem quer só o nó.</p>
-  <pre dir="ltr">./start-test-network.sh        # Linux
-Start on test network.cmd      # Windows</pre>
-  <p>Para que outros nós possam se conectar ao seu, abra a porta <code>34444</code> (TCP) no roteador ou no firewall.</p>
+  <pre dir="ltr">./bitgemd        # Linux
+bitgemd.exe      # Windows</pre>
+  <p>Para que outros nós possam se conectar ao seu, abra a porta <code>24444</code> (TCP) no roteador ou no firewall.</p>
 
   <h2 id="check">Conferir um download</h2>
   <p>Cada versão tem um arquivo <code>SHA256SUMS</code> com a impressão digital de cada download. Se a impressão digital do seu arquivo for a mesma, ele é exatamente o que foi publicado.</p>
-  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows-testnet.zip SHA256   # Windows
+  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows.zip SHA256   # Windows
 sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
 
   <h2 id="faq">Perguntas</h2>
-  <h3>As moedas de teste valem alguma coisa?</h3><p>Não. Servem só para experimentar, e a rede de testes pode ser reiniciada. A última reinicialização foi em 23 de dezembro de 2026; programas anteriores a essa data não se conectam.</p>
-  <h3>Quando a rede principal começa?</h3><p>Depois dos testes públicos. Veja o <a class="link" href="/pt/#road">Roteiro</a>.</p>
+  <h3>As moedas de teste valem alguma coisa?</h3><p>Não. Serviam só para experimentar e não passam para a rede principal.</p>
   <h3>Onde posso perguntar?</h3><p>No <a class="link" href="https://x.com/Bitgem_coin">X</a>, no <a class="link" href="https://www.reddit.com/user/Bitgem_coin/">Reddit</a> ou no <a class="link" href="https://t.me/+_aUHSbSRYRZlNGM1">Telegram</a>.</p>
   <div class="tip">Ninguém do Bitgem vai pedir suas palavras de recuperação, sua chave privada ou a senha do app.</div>
  </div>
@@ -83,8 +82,9 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  <div class="fnet"><svg viewBox="0 0 1600 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="40" x2="300" y2="18" stroke="#262c35" stroke-width="1.2"/><line x1="300" y1="18" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="90" y1="40" x2="200" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="200" y1="120" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="470" y1="110" x2="660" y2="30" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="820" y2="140" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><line x1="990" y1="20" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="1180" y1="100" x2="1380" y2="40" stroke="#262c35" stroke-width="1.2"/><line x1="1380" y1="40" x2="1540" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="1100" y2="150" stroke="#262c35" stroke-width="1.2"/><line x1="1100" y1="150" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><circle cx="90" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="90" cy="40" r="5" fill="#1BA777"/><circle cx="300" cy="18" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="300" cy="18" r="3" fill="#4a525d"/><circle cx="470" cy="110" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="470" cy="110" r="4" fill="#1BA777"/><circle cx="660" cy="30" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="660" cy="30" r="3" fill="#4a525d"/><circle cx="820" cy="140" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="820" cy="140" r="4" fill="#1BA777"/><circle cx="990" cy="20" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="990" cy="20" r="3" fill="#4a525d"/><circle cx="1180" cy="100" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1180" cy="100" r="3" fill="#4a525d"/><circle cx="1380" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1380" cy="40" r="5" fill="#1BA777"/><circle cx="1540" cy="120" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1540" cy="120" r="3" fill="#4a525d"/><circle cx="200" cy="120" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="200" cy="120" r="4" fill="#1BA777"/><circle cx="1100" cy="150" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1100" cy="150" r="4" fill="#1BA777"/></svg><a class="fbrand" href="/pt/"><img src="/img/gem-logo-256.png" alt="">bitgem</a></div>
  <div class="wrap fmain">
   <div class="fintro">
-   <div class="ffollow"><b>Apoie o Bitgem:</b><span class="b-green off" title="O endereço de doação será divulgado quando a rede principal começar">Doar</span></div>
-   <p class="fnote">O endereço de doação será divulgado aqui quando a rede principal começar. O Bitgem é de código aberto, sem pré-mineração e sem fundo para desenvolvedores.</p>
+   <div class="ffollow"><b>Apoie o Bitgem:</b> Doar</div>
+   <p class="fnote" dir="ltr" style="overflow-wrap:anywhere;user-select:all">gem1z26r76790fkrrkq0npf6e9w8wu4g2hy207c0j5a47p9deug42zamsvkhr82</p>
+   <p class="fnote">O Bitgem é de código aberto, sem pré-mineração e sem fundo para desenvolvedores.</p>
   </div>
   <div><h4>Introdução:</h4><a href="/pt/#why">Por que Bitgem</a><a href="/pt/docs.html#start">Primeiros passos</a><a href="/pt/#road">Roteiro</a><a href="/whitepaper.html">Whitepaper</a><a href="/pt/docs.html#faq">Perguntas</a></div>
   <div><h4>Obtenha o Bitgem:</h4><a href="/pt/#get">Bitgem Wallet</a><a href="/pt/#get">Bitgem Miner</a><a href="/pt/docs.html#node">Rodar um nó</a><a href="https://github.com/orstedgreyrat/bitgem/releases">Todos os downloads</a><a href="https://github.com/orstedgreyrat/bitgem">Código-fonte</a><a href="/pt/docs.html#check">Conferir um download</a></div>
@@ -93,7 +93,7 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  </div>
  <div class="fbar"><div class="wrap">
   <div>&copy; 2026 Orsted Greyrat &middot; código aberto. Nada neste site é aconselhamento financeiro.</div>
-  <a class="live" href="/explorer/"><span class="dot"></span>Rede de testes no ar</a>
+  <a class="live" href="/explorer/"><span class="dot"></span>Rede principal no ar</a>
  </div></div>
 </footer>
 <script>document.getElementById("mode").onclick=function(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};document.querySelectorAll(".langs a").forEach(function(a){a.onclick=function(){try{localStorage.setItem("lang",a.dataset.l)}catch(e){}}});document.addEventListener("click",function(e){var d=document.querySelector(".lang");if(d&&d.open&&!d.contains(e.target))d.open=false})</script>

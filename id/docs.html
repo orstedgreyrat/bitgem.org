@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dokumentasi - Bitgem</title>
-<meta name="description" content="Cara mencoba Bitgem Wallet, Bitgem Miner, dan node Bitgem di jaringan uji coba.">
+<meta name="description" content="Cara memakai Bitgem Wallet, Bitgem Miner, dan node Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
 <link rel="stylesheet" href="/site.css?v=6">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
@@ -21,7 +21,7 @@
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>Jaringan uji coba Bitgem sudah berjalan.</b> <span class="t-mute">Jaringan utama belum dimulai; koin uji coba tidak bernilai.</span></span><a class="b-green" href="/explorer/">Buka explorer</a></div></div>
+<div class="topbar"><div class="wrap"><span><b>Jaringan utama Bitgem sudah berjalan.</b> <span class="t-mute">Dimulai pada 24 Desember 2026.</span></span><a class="b-green" href="/explorer/">Buka explorer</a></div></div>
 <header><div class="wrap">
  <a class="brand" href="/id/"><img src="/img/gem-logo-256.png" alt="">bitgem</a>
  <nav><a href="/id/#why">Mengapa Bitgem</a><a href="/id/#get">Unduh</a><a href="/id/#road">Peta jalan</a><a href="/whitepaper.html">Whitepaper</a><a href="/explorer/">Explorer</a><a href="/id/docs.html" class="on">Dokumentasi</a></nav>
@@ -34,14 +34,14 @@
  </aside>
  <div>
   <h1>Dokumentasi Bitgem</h1>
-  <p class="lead">Cara mencoba Bitgem di jaringan uji coba, langkah demi langkah.</p>
-  <div class="note">Jaringan uji coba hanya untuk mencoba Bitgem. Koinnya tidak bernilai dan tidak pernah dipindahkan ke jaringan utama.</div>
+  <p class="lead">Cara memakai Bitgem, langkah demi langkah.</p>
+  <div class="note">Bitgem masih baru, dan belum ada pihak di luar proyek yang memeriksanya. Mulailah dengan jumlah kecil.</div>
 
   <h2 id="start">Memulai</h2>
   <div class="steps">
    <div class="step"><div class="num">1</div><h3>Unduh</h3><p>Pilih program untuk komputer atau ponsel Anda di bagian <a class="link" href="/id/#get">Unduh</a> pada beranda.</p></div>
    <div class="step"><div class="num">2</div><h3>Ekstrak</h3><p>Windows: klik kanan berkas zip, lalu Extract All. Linux: jalankan <code>tar -xzf</code> pada berkasnya.</p></div>
-   <div class="step"><div class="num">3</div><h3>Jalankan</h3><p>Klik dua kali berkas <b>Start on test network</b>. Program akan tersambung ke jaringan uji coba dengan sendirinya.</p></div>
+   <div class="step"><div class="num">3</div><h3>Jalankan</h3><p>Buka program di dalam folder. Program tersambung sendiri ke jaringan utama.</p></div>
   </div>
   <p>Windows mungkin menampilkan peringatan saat pertama kali, karena program ini belum ditandatangani. Klik <b>Informasi lebih lanjut</b>, lalu <b>Tetap jalankan</b>.</p>
 
@@ -50,7 +50,7 @@
   <ol><li>Jalankan Bitgem Wallet dan pilih <b>New wallet</b>.</li><li>Pilih kata sandi aplikasi. Kata sandi ini mengunci dompet di komputer ini.</li><li>Tulis <b>kata pemulihan</b> di kertas, sesuai urutan, dan simpan dengan aman.</li></ol>
   <div class="note">Kata pemulihan adalah satu-satunya cadangan. Tidak ada yang bisa meresetnya, dan siapa pun yang memilikinya dapat mengambil koin Anda. Jangan pernah mengetiknya di situs web atau mengirimkannya kepada siapa pun.</div>
   <h3>Menerima dan mengirim</h3>
-  <p>Buka <b>Receive</b> untuk melihat alamat Anda. Di jaringan uji coba, alamat dimulai dengan <code>tgem1</code>. Untuk mengirim, buka <b>Send</b>, tempel alamat orang yang dituju, ketik jumlahnya, lalu pilih biaya jaringan.</p>
+  <p>Buka <b>Receive</b> untuk melihat alamat Anda. Alamat dimulai dengan <code>gem1</code>. Untuk mengirim, buka <b>Send</b>, tempel alamat orang yang dituju, ketik jumlahnya, lalu pilih biaya jaringan.</p>
   <p>Kata pemulihan yang sama juga membuka tujuh jaringan lain yang tercantum di Bitgem Wallet. Itu adalah jaringan <b>sungguhan</b> dengan uang sungguhan: cobalah hanya dengan jumlah yang sangat kecil.</p>
 
   <h2 id="mining">Penambangan</h2>
@@ -59,22 +59,21 @@
    <tr><td>Seluruh hadiah satu blok jadi milik Anda, tetapi kapan datangnya tergantung keberuntungan.</td><td>Pool tanpa server dan tanpa biaya. Setiap blok membayar semua anggota yang menemukan share dalam 6 jam terakhir.</td></tr></table>
   <ul><li>Membutuhkan komputer 64-bit dan sekitar 2.5 GB memori kosong.</li><li>Koin hasil tambang bisa dibelanjakan setelah 100 blok berikutnya.</li><li>Di laptop, penambangan berhenti sementara saat komputer memakai baterai.</li></ul>
   <p>Di server Linux, tanpa jendela:</p>
-  <pre dir="ltr">./bitgem-miner-cli --network test --address tgem1... --threads 8</pre>
+  <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Jalankan node</h2>
   <p>Node menyimpan seluruh blockchain dan memeriksa setiap blok sendiri. Dompet dan miner sudah menyertakannya; bagian ini untuk mereka yang hanya menginginkan node.</p>
-  <pre dir="ltr">./start-test-network.sh        # Linux
-Start on test network.cmd      # Windows</pre>
-  <p>Agar node lain bisa tersambung ke node Anda, buka port <code>34444</code> (TCP) di router atau firewall Anda.</p>
+  <pre dir="ltr">./bitgemd        # Linux
+bitgemd.exe      # Windows</pre>
+  <p>Agar node lain bisa tersambung ke node Anda, buka port <code>24444</code> (TCP) di router atau firewall Anda.</p>
 
   <h2 id="check">Periksa unduhan</h2>
   <p>Setiap rilis memiliki berkas <code>SHA256SUMS</code> berisi sidik jari setiap unduhan. Jika sidik jari berkas Anda sama, berarti berkas itu persis sama dengan yang diterbitkan.</p>
-  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows-testnet.zip SHA256   # Windows
+  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows.zip SHA256   # Windows
 sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
 
   <h2 id="faq">Pertanyaan</h2>
-  <h3>Apakah koin uji coba bernilai?</h3><p>Tidak. Koin itu hanya untuk mencoba, dan jaringan uji coba bisa dimulai ulang. Terakhir dimulai ulang pada 23 Desember 2026; program sebelum tanggal itu tidak akan tersambung.</p>
-  <h3>Kapan jaringan utama dimulai?</h3><p>Setelah pengujian publik. Lihat <a class="link" href="/id/#road">Peta jalan</a>.</p>
+  <h3>Apakah koin uji coba bernilai?</h3><p>Tidak. Koin itu hanya untuk mencoba, dan tidak terbawa ke jaringan utama.</p>
   <h3>Di mana saya bisa bertanya?</h3><p>Di <a class="link" href="https://x.com/Bitgem_coin">X</a>, <a class="link" href="https://www.reddit.com/user/Bitgem_coin/">Reddit</a> atau <a class="link" href="https://t.me/+_aUHSbSRYRZlNGM1">Telegram</a>.</p>
   <div class="tip">Tidak ada orang dari Bitgem yang akan pernah meminta kata pemulihan, kunci privat, atau kata sandi aplikasi Anda.</div>
  </div>
@@ -83,8 +82,9 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  <div class="fnet"><svg viewBox="0 0 1600 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="40" x2="300" y2="18" stroke="#262c35" stroke-width="1.2"/><line x1="300" y1="18" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="90" y1="40" x2="200" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="200" y1="120" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="470" y1="110" x2="660" y2="30" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="820" y2="140" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><line x1="990" y1="20" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="1180" y1="100" x2="1380" y2="40" stroke="#262c35" stroke-width="1.2"/><line x1="1380" y1="40" x2="1540" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="1100" y2="150" stroke="#262c35" stroke-width="1.2"/><line x1="1100" y1="150" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><circle cx="90" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="90" cy="40" r="5" fill="#1BA777"/><circle cx="300" cy="18" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="300" cy="18" r="3" fill="#4a525d"/><circle cx="470" cy="110" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="470" cy="110" r="4" fill="#1BA777"/><circle cx="660" cy="30" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="660" cy="30" r="3" fill="#4a525d"/><circle cx="820" cy="140" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="820" cy="140" r="4" fill="#1BA777"/><circle cx="990" cy="20" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="990" cy="20" r="3" fill="#4a525d"/><circle cx="1180" cy="100" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1180" cy="100" r="3" fill="#4a525d"/><circle cx="1380" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1380" cy="40" r="5" fill="#1BA777"/><circle cx="1540" cy="120" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1540" cy="120" r="3" fill="#4a525d"/><circle cx="200" cy="120" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="200" cy="120" r="4" fill="#1BA777"/><circle cx="1100" cy="150" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1100" cy="150" r="4" fill="#1BA777"/></svg><a class="fbrand" href="/id/"><img src="/img/gem-logo-256.png" alt="">bitgem</a></div>
  <div class="wrap fmain">
   <div class="fintro">
-   <div class="ffollow"><b>Dukung Bitgem:</b><span class="b-green off" title="Alamat donasi akan diberikan saat jaringan utama dimulai">Donasi</span></div>
-   <p class="fnote">Alamat donasi akan dicantumkan di sini saat jaringan utama dimulai. Bitgem bersifat open source, tanpa premine dan tanpa dana pengembang.</p>
+   <div class="ffollow"><b>Dukung Bitgem:</b> Donasi</div>
+   <p class="fnote" dir="ltr" style="overflow-wrap:anywhere;user-select:all">gem1z26r76790fkrrkq0npf6e9w8wu4g2hy207c0j5a47p9deug42zamsvkhr82</p>
+   <p class="fnote">Bitgem bersifat open source, tanpa premine dan tanpa dana pengembang.</p>
   </div>
   <div><h4>Pengantar:</h4><a href="/id/#why">Mengapa Bitgem</a><a href="/id/docs.html#start">Memulai</a><a href="/id/#road">Peta jalan</a><a href="/whitepaper.html">Whitepaper</a><a href="/id/docs.html#faq">Pertanyaan</a></div>
   <div><h4>Dapatkan Bitgem:</h4><a href="/id/#get">Bitgem Wallet</a><a href="/id/#get">Bitgem Miner</a><a href="/id/docs.html#node">Jalankan node</a><a href="https://github.com/orstedgreyrat/bitgem/releases">Semua unduhan</a><a href="https://github.com/orstedgreyrat/bitgem">Kode sumber</a><a href="/id/docs.html#check">Periksa unduhan</a></div>
@@ -93,7 +93,7 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  </div>
  <div class="fbar"><div class="wrap">
   <div>&copy; 2026 Orsted Greyrat &middot; open source. Tidak ada yang ada di situs ini merupakan saran keuangan.</div>
-  <a class="live" href="/explorer/"><span class="dot"></span>Jaringan uji coba aktif</a>
+  <a class="live" href="/explorer/"><span class="dot"></span>Jaringan utama aktif</a>
  </div></div>
 </footer>
 <script>document.getElementById("mode").onclick=function(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};document.querySelectorAll(".langs a").forEach(function(a){a.onclick=function(){try{localStorage.setItem("lang",a.dataset.l)}catch(e){}}});document.addEventListener("click",function(e){var d=document.querySelector(".lang");if(d&&d.open&&!d.contains(e.target))d.open=false})</script>

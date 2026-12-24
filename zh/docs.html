@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>文档 - Bitgem</title>
-<meta name="description" content="如何在测试网络上试用 Bitgem Wallet、Bitgem Miner 和 Bitgem 节点。">
+<meta name="description" content="如何使用 Bitgem Wallet、Bitgem Miner 和 Bitgem 节点。">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
 <link rel="stylesheet" href="/site.css?v=6">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
@@ -21,7 +21,7 @@
 <script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}</script>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>Bitgem 测试网络已上线。</b> <span class="t-mute">主网络尚未启动；测试币没有价值。</span></span><a class="b-green" href="/explorer/">打开区块浏览器</a></div></div>
+<div class="topbar"><div class="wrap"><span><b>Bitgem 主网络已上线。</b> <span class="t-mute">已于 2026年12月24日 启动。</span></span><a class="b-green" href="/explorer/">打开区块浏览器</a></div></div>
 <header><div class="wrap">
  <a class="brand" href="/zh/"><img src="/img/gem-logo-256.png" alt="">bitgem</a>
  <nav><a href="/zh/#why">为什么选择 Bitgem</a><a href="/zh/#get">下载</a><a href="/zh/#road">路线图</a><a href="/whitepaper.html">白皮书</a><a href="/explorer/">区块浏览器</a><a href="/zh/docs.html" class="on">文档</a></nav>
@@ -34,14 +34,14 @@
  </aside>
  <div>
   <h1>Bitgem 文档</h1>
-  <p class="lead">一步一步教你在测试网络上试用 Bitgem。</p>
-  <div class="note">测试网络仅用于试用 Bitgem。其中的币没有价值，也不会转入主网络。</div>
+  <p class="lead">一步一步学会使用 Bitgem。</p>
+  <div class="note">Bitgem 还很新，项目之外还没有人审查过它。请先从小额开始。</div>
 
   <h2 id="start">开始使用</h2>
   <div class="steps">
    <div class="step"><div class="num">1</div><h3>下载</h3><p>在首页的<a class="link" href="/zh/#get">下载</a>部分，选择适合你电脑或手机的程序。</p></div>
    <div class="step"><div class="num">2</div><h3>解压</h3><p>Windows：右键点击 zip 文件，选择“全部提取”。Linux：对该文件执行 <code>tar -xzf</code>。</p></div>
-   <div class="step"><div class="num">3</div><h3>启动</h3><p>双击文件 <b>Start on test network</b>。它会自动连接到测试网络。</p></div>
+   <div class="step"><div class="num">3</div><h3>启动</h3><p>打开文件夹里的程序，它会自动连接到主网络。</p></div>
   </div>
   <p>第一次运行时 Windows 可能会弹出警告，因为这些程序尚未签名。请点击<b>更多信息</b>，然后点击<b>仍要运行</b>。</p>
 
@@ -50,7 +50,7 @@
   <ol><li>启动 Bitgem Wallet，选择 <b>New wallet</b>。</li><li>设置一个应用密码。它用来锁定这台电脑上的钱包。</li><li>把<b>助记词</b>按顺序抄写在纸上，并妥善保管。</li></ol>
   <div class="note">助记词是唯一的备份。任何人都无法重置它，而且谁拿到它，谁就能取走你的币。切勿在任何网站上输入，也不要发给任何人。</div>
   <h3>收款与付款</h3>
-  <p>打开 <b>Receive</b> 查看你的地址。在测试网络上，地址以 <code>tgem1</code> 开头。要付款，请打开 <b>Send</b>，粘贴对方的地址，输入金额，并选择网络手续费。</p>
+  <p>打开 <b>Receive</b> 查看你的地址。地址以 <code>gem1</code> 开头。要付款，请打开 <b>Send</b>，粘贴对方的地址，输入金额，并选择网络手续费。</p>
   <p>同一组助记词也能打开 Bitgem Wallet 列出的其他七个网络。它们是有真实资金的<b>真实</b>网络：请只用非常小的金额尝试。</p>
 
   <h2 id="mining">挖矿</h2>
@@ -59,22 +59,21 @@
    <tr><td>一个区块的全部奖励都归你，但什么时候挖到全看运气。</td><td>无需服务器、无手续费的矿池。每个区块会奖励过去 6 小时内提交过份额的所有成员。</td></tr></table>
   <ul><li>需要 64-bit 电脑和约 2.5 GB 的可用内存。</li><li>挖到的币在再过 100 个区块后即可花费。</li><li>在笔记本电脑上，使用电池供电时挖矿会暂停。</li></ul>
   <p>在没有窗口的 Linux 服务器上：</p>
-  <pre dir="ltr">./bitgem-miner-cli --network test --address tgem1... --threads 8</pre>
+  <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">运行节点</h2>
   <p>节点保存完整的区块链，并自己验证每个区块。钱包和矿工程序已经自带节点；这一节适合只想运行节点的人。</p>
-  <pre dir="ltr">./start-test-network.sh        # Linux
-Start on test network.cmd      # Windows</pre>
-  <p>要让其他节点连接到你的节点，请在路由器或防火墙上开放端口 <code>34444</code>（TCP）。</p>
+  <pre dir="ltr">./bitgemd        # Linux
+bitgemd.exe      # Windows</pre>
+  <p>要让其他节点连接到你的节点，请在路由器或防火墙上开放端口 <code>24444</code>（TCP）。</p>
 
   <h2 id="check">校验下载文件</h2>
   <p>每个版本都带有一个 <code>SHA256SUMS</code> 文件，里面记录了每个下载文件的指纹。如果你的文件指纹与之相同，就说明该文件与发布的完全一致。</p>
-  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows-testnet.zip SHA256   # Windows
+  <pre dir="ltr">certutil -hashfile bitgem-wallet-windows.zip SHA256   # Windows
 sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
 
   <h2 id="faq">常见问题</h2>
-  <h3>测试币值钱吗？</h3><p>不值钱。它们只用于试用，而且测试网络可能会重启。上一次重启是在 2026 年 12 月 23 日；此日期之前的程序无法连接。</p>
-  <h3>主网络什么时候启动？</h3><p>在公开测试之后。请见<a class="link" href="/zh/#road">路线图</a>。</p>
+  <h3>测试币值钱吗？</h3><p>不值钱。它们只用于试用，不会转到主网络。</p>
   <h3>在哪里可以提问？</h3><p>在 <a class="link" href="https://x.com/Bitgem_coin">X</a>、<a class="link" href="https://www.reddit.com/user/Bitgem_coin/">Reddit</a> 或 <a class="link" href="https://t.me/+_aUHSbSRYRZlNGM1">Telegram</a> 上。</p>
   <div class="tip">Bitgem 的任何人都绝不会向你索要助记词、私钥或应用密码。</div>
  </div>
@@ -83,8 +82,9 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  <div class="fnet"><svg viewBox="0 0 1600 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="40" x2="300" y2="18" stroke="#262c35" stroke-width="1.2"/><line x1="300" y1="18" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="90" y1="40" x2="200" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="200" y1="120" x2="470" y2="110" stroke="#262c35" stroke-width="1.2"/><line x1="470" y1="110" x2="660" y2="30" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="820" y2="140" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><line x1="990" y1="20" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="1180" y1="100" x2="1380" y2="40" stroke="#262c35" stroke-width="1.2"/><line x1="1380" y1="40" x2="1540" y2="120" stroke="#262c35" stroke-width="1.2"/><line x1="820" y1="140" x2="1100" y2="150" stroke="#262c35" stroke-width="1.2"/><line x1="1100" y1="150" x2="1180" y2="100" stroke="#262c35" stroke-width="1.2"/><line x1="660" y1="30" x2="990" y2="20" stroke="#262c35" stroke-width="1.2"/><circle cx="90" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="90" cy="40" r="5" fill="#1BA777"/><circle cx="300" cy="18" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="300" cy="18" r="3" fill="#4a525d"/><circle cx="470" cy="110" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="470" cy="110" r="4" fill="#1BA777"/><circle cx="660" cy="30" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="660" cy="30" r="3" fill="#4a525d"/><circle cx="820" cy="140" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="820" cy="140" r="4" fill="#1BA777"/><circle cx="990" cy="20" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="990" cy="20" r="3" fill="#4a525d"/><circle cx="1180" cy="100" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1180" cy="100" r="3" fill="#4a525d"/><circle cx="1380" cy="40" r="15" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1380" cy="40" r="5" fill="#1BA777"/><circle cx="1540" cy="120" r="9" fill="none" stroke="#4a525d" stroke-width="1.4"/><circle cx="1540" cy="120" r="3" fill="#4a525d"/><circle cx="200" cy="120" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="200" cy="120" r="4" fill="#1BA777"/><circle cx="1100" cy="150" r="11" fill="none" stroke="#1BA777" stroke-width="1.6"/><circle cx="1100" cy="150" r="4" fill="#1BA777"/></svg><a class="fbrand" href="/zh/"><img src="/img/gem-logo-256.png" alt="">bitgem</a></div>
  <div class="wrap fmain">
   <div class="fintro">
-   <div class="ffollow"><b>支持 Bitgem：</b><span class="b-green off" title="捐赠地址将在主网络启动时公布">捐赠</span></div>
-   <p class="fnote">捐赠地址将在主网络启动时公布在这里。Bitgem 是开源的，没有预挖，也没有开发者基金。</p>
+   <div class="ffollow"><b>支持 Bitgem：</b> 捐赠</div>
+   <p class="fnote" dir="ltr" style="overflow-wrap:anywhere;user-select:all">gem1z26r76790fkrrkq0npf6e9w8wu4g2hy207c0j5a47p9deug42zamsvkhr82</p>
+   <p class="fnote">Bitgem 是开源的，没有预挖，也没有开发者基金。</p>
   </div>
   <div><h4>简介：</h4><a href="/zh/#why">为什么选择 Bitgem</a><a href="/zh/docs.html#start">快速开始</a><a href="/zh/#road">路线图</a><a href="/whitepaper.html">白皮书</a><a href="/zh/docs.html#faq">常见问题</a></div>
   <div><h4>获取 Bitgem：</h4><a href="/zh/#get">Bitgem Wallet</a><a href="/zh/#get">Bitgem Miner</a><a href="/zh/docs.html#node">运行节点</a><a href="https://github.com/orstedgreyrat/bitgem/releases">所有下载</a><a href="https://github.com/orstedgreyrat/bitgem">源代码</a><a href="/zh/docs.html#check">校验下载文件</a></div>
@@ -93,7 +93,7 @@ sha256sum -c SHA256SUMS --ignore-missing                      # Linux</pre>
  </div>
  <div class="fbar"><div class="wrap">
   <div>&copy; 2026 Orsted Greyrat &middot; 开源。本站内容不构成任何财务建议。</div>
-  <a class="live" href="/explorer/"><span class="dot"></span>测试网络已上线</a>
+  <a class="live" href="/explorer/"><span class="dot"></span>主网络运行中</a>
  </div></div>
 </footer>
 <script>document.getElementById("mode").onclick=function(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};document.querySelectorAll(".langs a").forEach(function(a){a.onclick=function(){try{localStorage.setItem("lang",a.dataset.l)}catch(e){}}});document.addEventListener("click",function(e){var d=document.querySelector(".lang");if(d&&d.open&&!d.contains(e.target))d.open=false})</script>
