@@ -15,7 +15,7 @@ header .wrap{display:flex;align-items:center;height:60px;gap:28px}
 .brand img{width:30px;height:30px}
 nav{display:flex;gap:28px;font-size:14px;color:var(--text);margin-left:auto}
 nav a:hover,nav a.on{color:var(--green2)}
-.hero{text-align:center;padding:92px 0 40px}
+.hero{text-align:center;padding-top:92px;padding-bottom:40px}
 .hero h1{font-weight:300;font-size:44px;line-height:1.35;color:var(--ink);margin:0 auto 34px;max-width:760px}
 .cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .cta a{width:300px;padding:15px 10px;font-size:14.5px;font-weight:600;border:1px solid var(--green);color:var(--green2);border-radius:2px}
@@ -28,8 +28,11 @@ nav a:hover,nav a.on{color:var(--green2)}
 .hills svg{position:absolute;inset:0;width:100%;height:100%}
 .darkband{background:var(--dark);color:var(--darktext);padding:6px 0 90px;position:relative}
 .darkband h2{color:#fff;font-weight:400;font-size:26px;text-align:center;margin:0 0 34px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:0 auto}
-.card{background:var(--darkcard);text-align:center;padding:34px 22px 28px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1100px){.cards{grid-template-columns:1fr 1fr;max-width:700px;margin:0 auto}}
+.card{background:var(--darkcard);text-align:center;padding:34px 18px 28px;display:flex;flex-direction:column}
+.card .plats{margin:auto -14px 0;gap:6px}
+.card .plats a{padding:6px 8px;font-size:13px}
 .card .ic{color:var(--green);width:52px;height:52px;margin:0 auto 16px}
 .card h3{color:#fff;font-weight:400;font-size:20px;margin:0 0 8px}
 .card p{font-size:14px;margin:0 0 18px;min-height:66px}
@@ -39,7 +42,7 @@ nav a:hover,nav a.on{color:var(--green2)}
 .dnote{max-width:900px;margin:22px auto 0;text-align:center;font-size:13.5px}
 .dnote a{color:#fff;text-decoration:underline}
 .arrow{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-top:26px solid var(--dark)}
-.why{padding:96px 0 40px}
+.why{padding-top:96px;padding-bottom:40px}
 .why h2,.road h2{color:var(--green2);font-weight:400;font-size:26px;text-align:center;margin:0 0 46px}
 .why .row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
 .why p.lead{font-size:16px;margin:0 0 40px}
@@ -51,7 +54,7 @@ nav a:hover,nav a.on{color:var(--green2)}
 .art{position:relative;max-width:500px;margin:0 auto}
 .art svg{width:100%;height:auto;display:block}
 .art img{position:absolute;left:50%;top:50%;width:130px;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 30px rgba(27,167,119,.3))}
-.road{padding:50px 0 30px}
+.road{padding-top:50px;padding-bottom:30px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .step .bar{height:4px;background:var(--line);margin-bottom:14px}
 .step.done .bar{background:var(--green)}
@@ -93,7 +96,7 @@ footer{background:var(--dark);color:var(--darktext);font-size:14px}
 @media (max-width:900px){
  nav{display:none}
  .topbar .wrap{flex-direction:column;align-items:flex-start;padding-top:10px;padding-bottom:10px;gap:8px}
- .hero{padding:56px 0 24px}.hero h1{font-size:30px}
+ .hero{padding-top:56px;padding-bottom:24px}.hero h1{font-size:30px}
  .cta a{width:100%}
  .hills{height:240px}
  .cards{grid-template-columns:1fr}
