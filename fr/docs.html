@@ -3,7 +3,7 @@
 <title>Docs - Bitgem</title>
 <meta name="description" content="Comment utiliser Bitgem Wallet, Bitgem Miner et un nœud Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Faire tourner un nœud</h2>
-  <p>Un nœud conserve toute la blockchain et vérifie lui-même chaque bloc. Le portefeuille et le mineur en embarquent déjà un ; ceci s'adresse à ceux qui veulent uniquement le nœud.</p>
+  <p>Un nœud télécharge la blockchain et vérifie lui-même chaque bloc. Le portefeuille et le mineur en embarquent déjà un ; ceci s'adresse à ceux qui veulent uniquement le nœud.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>Pour que d'autres nœuds puissent se connecter au vôtre, ouvrez le port <code>24444</code> (TCP) sur votre routeur ou votre pare-feu.</p>
+  <h3 id="archive">Faire tourner un nœud d'archive</h3>
+  <p>Un nœud ordinaire conserve les blocs de la dernière année environ. Un <b>nœud d'archive</b> conserve tous les blocs depuis le premier : l'historique complet de Bitgem ne dépend ainsi jamais d'un seul serveur. Tout le monde peut en faire tourner un ; il suffit d'ajouter <code>-keepyear=0</code> :</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>Mieux vaut commencer tôt : les blocs de plus d'un an environ ne peuvent être téléchargés qu'auprès d'autres nœuds d'archive. Pour partager une archive, il faut ouvrir le port indiqué ci-dessus. L'espace disque nécessaire augmente chaque année, jusqu'à des centaines de Go par an si le réseau est très actif, et personne n'est payé pour cela.</p>
 
   <h2 id="check">Vérifier un téléchargement</h2>
   <p>Chaque version contient un fichier <code>SHA256SUMS</code> avec l'empreinte de chaque téléchargement. Si l'empreinte de votre fichier est identique, le fichier est exactement celui qui a été publié.</p>

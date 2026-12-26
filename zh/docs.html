@@ -3,7 +3,7 @@
 <title>文档 - Bitgem</title>
 <meta name="description" content="如何使用 Bitgem Wallet、Bitgem Miner 和 Bitgem 节点。">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">运行节点</h2>
-  <p>节点保存完整的区块链，并自己验证每个区块。钱包和矿工程序已经自带节点；这一节适合只想运行节点的人。</p>
+  <p>节点会下载区块链，并自己验证每个区块。钱包和矿工程序已经自带节点；这一节适合只想运行节点的人。</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>要让其他节点连接到你的节点，请在路由器或防火墙上开放端口 <code>24444</code>（TCP）。</p>
+  <h3 id="archive">运行归档节点</h3>
+  <p>普通节点只保留大约最近一年的区块。<b>归档节点</b>保留从第一个区块开始的所有区块，这样 Bitgem 的完整历史就不会依赖某一台服务器。任何人都可以运行，只需加上 <code>-keepyear=0</code>：</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>请尽早开始：超过大约一年的区块只能从其他归档节点下载。要分享您的归档，请打开上面提到的端口。所需磁盘空间会逐年增加，网络繁忙时每年可达数百 GB，运行归档节点没有报酬。</p>
 
   <h2 id="check">校验下载文件</h2>
   <p>每个版本都带有一个 <code>SHA256SUMS</code> 文件，里面记录了每个下载文件的指纹。如果你的文件指纹与之相同，就说明该文件与发布的完全一致。</p>

@@ -3,7 +3,7 @@
 <title>Documentación - Bitgem</title>
 <meta name="description" content="Cómo usar Bitgem Wallet, Bitgem Miner y un nodo de Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Ejecuta un nodo</h2>
-  <p>Un nodo guarda toda la cadena de bloques y comprueba cada bloque por sí mismo. El monedero y el minero ya incluyen uno; esto es para quien solo quiere el nodo.</p>
+  <p>Un nodo descarga la cadena de bloques y comprueba cada bloque por sí mismo. El monedero y el minero ya incluyen uno; esto es para quien solo quiere el nodo.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>Para que otros nodos se conecten al tuyo, abre el puerto <code>24444</code> (TCP) en tu router o cortafuegos.</p>
+  <h3 id="archive">Ejecuta un nodo de archivo</h3>
+  <p>Un nodo normal guarda los bloques de aproximadamente el último año. Un <b>nodo de archivo</b> guarda todos los bloques desde el primero, así que el historial completo de Bitgem nunca depende de un solo servidor. Cualquiera puede ejecutar uno; añade <code>-keepyear=0</code>:</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>Empieza pronto: los bloques de más de un año, aproximadamente, solo se pueden descargar de otros nodos de archivo. Para compartir tu archivo, abre el puerto indicado arriba. Cada año necesita más espacio en disco, hasta cientos de GB al año si la red tiene mucha actividad, y nadie cobra por ello.</p>
 
   <h2 id="check">Comprueba una descarga</h2>
   <p>Cada versión incluye un archivo <code>SHA256SUMS</code> con la huella de cada descarga. Si la huella de tu archivo es la misma, el archivo es exactamente el que se publicó.</p>

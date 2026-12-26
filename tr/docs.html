@@ -3,7 +3,7 @@
 <title>Docs - Bitgem</title>
 <meta name="description" content="Bitgem Wallet, Bitgem Miner ve Bitgem düğümü nasıl kullanılır.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Düğüm çalıştırın</h2>
-  <p>Bir düğüm tüm blok zincirini saklar ve her bloğu kendisi doğrular. Cüzdan ve madenci zaten bir düğümle gelir; bu bölüm yalnızca düğümü isteyenler içindir.</p>
+  <p>Bir düğüm blok zincirini indirir ve her bloğu kendisi doğrular. Cüzdan ve madenci zaten bir düğümle gelir; bu bölüm yalnızca düğümü isteyenler içindir.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>Diğer düğümlerin sizinkine bağlanabilmesi için yönlendiricinizde veya güvenlik duvarınızda <code>24444</code> (TCP) portunu açın.</p>
+  <h3 id="archive">Arşiv düğümü çalıştırın</h3>
+  <p>Sıradan bir düğüm yaklaşık son bir yılın bloklarını saklar. <b>Arşiv düğümü</b> ilk bloktan itibaren tüm blokları saklar; böylece Bitgem'in tam geçmişi hiçbir zaman tek bir sunucuya bağlı kalmaz. Herkes çalıştırabilir; <code>-keepyear=0</code> ekleyin:</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>Erken başlayın: yaklaşık bir yıldan eski bloklar yalnızca diğer arşiv düğümlerinden indirilebilir. Arşivinizi paylaşmak için yukarıdaki portu açın. Gereken disk alanı her yıl artar, ağ yoğunlaşırsa yılda yüzlerce GB'a ulaşabilir ve bunun için kimseye ödeme yapılmaz.</p>
 
   <h2 id="check">İndirmeyi kontrol edin</h2>
   <p>Her sürümde, her indirmenin parmak izini içeren bir <code>SHA256SUMS</code> dosyası bulunur. Dosyanızın parmak izi aynıysa, dosya yayımlanan dosyanın aynısıdır.</p>

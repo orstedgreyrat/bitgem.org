@@ -3,7 +3,7 @@
 <title>Docs - Bitgem</title>
 <meta name="description" content="Cách dùng Bitgem Wallet, Bitgem Miner và nút Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Chạy một nút</h2>
-  <p>Một nút lưu toàn bộ chuỗi khối và tự kiểm tra từng khối. Ví và thợ đào đã có sẵn một nút; phần này dành cho người chỉ muốn chạy nút.</p>
+  <p>Một nút tải chuỗi khối về và tự kiểm tra từng khối. Ví và thợ đào đã có sẵn một nút; phần này dành cho người chỉ muốn chạy nút.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>Để các nút khác kết nối được với nút của bạn, hãy mở cổng <code>24444</code> (TCP) trên bộ định tuyến hoặc tường lửa.</p>
+  <h3 id="archive">Chạy một nút lưu trữ</h3>
+  <p>Nút thông thường giữ các khối của khoảng một năm gần nhất. <b>Nút lưu trữ</b> giữ mọi khối kể từ khối đầu tiên, nhờ đó toàn bộ lịch sử của Bitgem không bao giờ phụ thuộc vào một máy chủ duy nhất. Ai cũng có thể chạy; hãy thêm <code>-keepyear=0</code>:</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>Hãy bắt đầu sớm: các khối cũ hơn khoảng một năm chỉ có thể tải từ những nút lưu trữ khác. Để chia sẻ kho lưu trữ của bạn, hãy mở cổng nêu trên. Dung lượng ổ đĩa cần thiết tăng theo từng năm, có thể tới hàng trăm GB mỗi năm nếu mạng đông, và không ai được trả tiền cho việc này.</p>
 
   <h2 id="check">Kiểm tra bản tải</h2>
   <p>Mỗi bản phát hành có một tệp <code>SHA256SUMS</code> chứa dấu vân tay của từng bản tải. Nếu dấu vân tay của tệp bạn giống nhau, đó chính xác là tệp đã được công bố.</p>

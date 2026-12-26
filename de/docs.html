@@ -3,7 +3,7 @@
 <title>Docs - Bitgem</title>
 <meta name="description" content="So benutzt du Bitgem Wallet, Bitgem Miner und einen Bitgem-Node.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Einen Node betreiben</h2>
-  <p>Ein Node speichert die gesamte Blockchain und prüft jeden Block selbst. Wallet und Miner bringen bereits einen mit; das hier ist für alle, die nur den Node wollen.</p>
+  <p>Ein Node lädt die Blockchain herunter und prüft jeden Block selbst. Wallet und Miner bringen bereits einen mit; das hier ist für alle, die nur den Node wollen.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>Damit sich andere Nodes mit deinem verbinden können, öffne Port <code>24444</code> (TCP) an deinem Router oder deiner Firewall.</p>
+  <h3 id="archive">Einen Archiv-Node betreiben</h3>
+  <p>Ein normaler Node behält die Blöcke von etwa dem letzten Jahr. Ein <b>Archiv-Node</b> behält jeden Block seit dem ersten, damit die vollständige Geschichte von Bitgem nie von einem einzigen Server abhängt. Jeder kann einen betreiben; füge <code>-keepyear=0</code> hinzu:</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>Fang früh an: Blöcke, die älter als etwa ein Jahr sind, lassen sich nur von anderen Archiv-Nodes herunterladen. Um dein Archiv zu teilen, öffne den oben genannten Port. Der Speicherbedarf wächst jedes Jahr, bei viel Betrieb im Netzwerk um bis zu Hunderte GB pro Jahr, und niemand wird dafür bezahlt.</p>
 
   <h2 id="check">Einen Download prüfen</h2>
   <p>Jedes Release enthält eine Datei <code>SHA256SUMS</code> mit dem Fingerabdruck jedes Downloads. Stimmt der Fingerabdruck deiner Datei überein, ist die Datei genau die veröffentlichte.</p>

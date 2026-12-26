@@ -3,7 +3,7 @@
 <title>문서 - Bitgem</title>
 <meta name="description" content="Bitgem Wallet, Bitgem Miner, Bitgem 노드를 사용하는 방법.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">노드 실행하기</h2>
-  <p>노드는 블록체인 전체를 보관하고 모든 블록을 직접 검증합니다. 지갑과 채굴기에는 이미 노드가 들어 있으며, 이 부분은 노드만 쓰고 싶은 분을 위한 것입니다.</p>
+  <p>노드는 블록체인을 내려받아 모든 블록을 직접 검증합니다. 지갑과 채굴기에는 이미 노드가 들어 있으며, 이 부분은 노드만 쓰고 싶은 분을 위한 것입니다.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>다른 노드가 내 노드에 연결할 수 있게 하려면 공유기나 방화벽에서 포트 <code>24444</code>(TCP)를 여세요.</p>
+  <h3 id="archive">아카이브 노드 실행하기</h3>
+  <p>일반 노드는 최근 약 1년간의 블록을 보관합니다. <b>아카이브 노드</b>는 첫 블록부터 모든 블록을 보관하므로 Bitgem의 전체 기록이 서버 한 대에 의존하지 않습니다. 누구나 실행할 수 있습니다. <code>-keepyear=0</code>을 추가하세요.</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>일찍 시작하세요. 약 1년보다 오래된 블록은 다른 아카이브 노드에서만 내려받을 수 있습니다. 아카이브를 공유하려면 위의 포트를 여세요. 필요한 디스크 공간은 해마다 늘어나며, 네트워크가 붐비면 1년에 수백 GB에 이를 수 있습니다. 보수는 없습니다.</p>
 
   <h2 id="check">다운로드 확인하기</h2>
   <p>모든 릴리스에는 다운로드 파일마다 지문이 담긴 <code>SHA256SUMS</code> 파일이 있습니다. 내 파일의 지문이 같다면, 공개된 파일과 정확히 같은 파일입니다.</p>

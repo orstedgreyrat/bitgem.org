@@ -117,6 +117,8 @@ footer{background:var(--dark);color:var(--darktext);font-size:14px}
 .doc p,.doc li{font-size:15.5px}
 .doc ol,.doc ul{padding-left:22px}.doc li{margin:5px 0}
 .doc code{font-family:Consolas,monospace;background:var(--soft);border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:14px;color:var(--ink)}
+.doc p code{white-space:nowrap}
+.doc h2[id],.doc h3[id]{scroll-margin-top:96px}
 .doc pre{background:var(--dark);color:#e6eaee;border-radius:3px;padding:14px 16px;overflow:auto;font-family:Consolas,monospace;font-size:14px;margin:10px 0 16px}
 .doc .steps{grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 10px}
 .doc .step{border:1px solid var(--line);padding:18px}

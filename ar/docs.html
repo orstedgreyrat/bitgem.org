@@ -3,7 +3,7 @@
 <title>الدليل - Bitgem</title>
 <meta name="description" content="كيفية استخدام Bitgem Wallet وBitgem Miner وعقدة Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">شغّل عقدة</h2>
-  <p>تحتفظ العقدة بسلسلة الكتل كاملة وتتحقّق من كل كتلة بنفسها. المحفظة والمعدِّن يأتيان بعقدة جاهزة؛ وهذا القسم لمن يريد العقدة وحدها.</p>
+  <p>تنزّل العقدة سلسلة الكتل وتتحقّق من كل كتلة بنفسها. المحفظة والمعدِّن يأتيان بعقدة جاهزة؛ وهذا القسم لمن يريد العقدة وحدها.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>للسماح للعقد الأخرى بالاتصال بعقدتك، افتح المنفذ <code>24444</code> (TCP) في جهاز التوجيه أو جدار الحماية.</p>
+  <h3 id="archive">شغّل عقدة أرشيف</h3>
+  <p>تحتفظ العقدة العادية بكتل السنة الأخيرة تقريبًا. أمّا <b>عقدة الأرشيف</b> فتحتفظ بكل الكتل منذ الكتلة الأولى، فلا يعتمد تاريخ Bitgem الكامل على خادم واحد أبدًا. يمكن لأي شخص تشغيلها؛ أضف <code dir="ltr">-keepyear=0</code>:</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>ابدأ مبكرًا: الكتل الأقدم من سنة تقريبًا لا يمكن تنزيلها إلا من عقد أرشيف أخرى. ولمشاركة أرشيفك افتح المنفذ المذكور أعلاه. تحتاج العقدة إلى مساحة تخزين أكبر كل سنة، قد تصل إلى مئات الغيغابايت سنويًا إذا ازدحمت الشبكة، ولا يوجد أي مقابل مالي لتشغيلها.</p>
 
   <h2 id="check">تحقّق من ملف منزَّل</h2>
   <p>لكل إصدار ملف <code>SHA256SUMS</code> فيه بصمة كل ملف منزَّل. إذا تطابقت بصمة ملفك معها، فالملف هو نفسه الذي نُشر تمامًا.</p>

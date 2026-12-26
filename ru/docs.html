@@ -3,7 +3,7 @@
 <title>Документация - Bitgem</title>
 <meta name="description" content="Как пользоваться Bitgem Wallet, Bitgem Miner и узлом Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Запустите узел</h2>
-  <p>Узел хранит весь блокчейн и сам проверяет каждый блок. В кошельке и майнере он уже есть; этот раздел для тех, кому нужен только узел.</p>
+  <p>Узел загружает блокчейн и сам проверяет каждый блок. В кошельке и майнере он уже есть; этот раздел для тех, кому нужен только узел.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>Чтобы другие узлы могли подключаться к вашему, откройте порт <code>24444</code> (TCP) на роутере или в брандмауэре.</p>
+  <h3 id="archive">Запустите архивный узел</h3>
+  <p>Обычный узел хранит блоки примерно за последний год. <b>Архивный узел</b> хранит все блоки начиная с первого, поэтому полная история Bitgem никогда не зависит от одного сервера. Запустить его может каждый: добавьте <code>-keepyear=0</code>:</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>Начните заранее: блоки старше примерно одного года можно загрузить только с других архивных узлов. Чтобы делиться своим архивом, откройте порт, указанный выше. С каждым годом нужно больше места на диске, до сотен ГБ в год при высокой нагрузке сети, и за это никто не платит.</p>
 
   <h2 id="check">Проверьте загрузку</h2>
   <p>К каждому выпуску прилагается файл <code>SHA256SUMS</code> с отпечатком каждой загрузки. Если отпечаток вашего файла совпадает, значит, это именно тот файл, который был опубликован.</p>

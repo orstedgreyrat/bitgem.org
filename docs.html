@@ -3,7 +3,7 @@
 <title>Docs - Bitgem</title>
 <meta name="description" content="How to use Bitgem Wallet, Bitgem Miner and a Bitgem node.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Run a node</h2>
-  <p>A node keeps the whole blockchain and checks every block itself. The wallet and the miner already bring one; this is for people who want only the node.</p>
+  <p>A node downloads the blockchain and checks every block itself. The wallet and the miner already bring one; this is for people who want only the node.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>To let other nodes connect to yours, open port <code>24444</code> (TCP) on your router or firewall.</p>
+  <h3 id="archive">Run an archive node</h3>
+  <p>An ordinary node keeps the blocks of about the last year. An <b>archive node</b> keeps every block since the first one, so the full history of Bitgem never depends on a single server. Anyone can run one; add <code>-keepyear=0</code>:</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>Start early: blocks older than about a year can only be downloaded from other archive nodes. To share your archive, open the port above. It needs more disk space every year, up to hundreds of GB a year if the network gets busy, and nobody is paid for it.</p>
 
   <h2 id="check">Check a download</h2>
   <p>Every release has a file <code>SHA256SUMS</code> with the fingerprint of each download. If the fingerprint of your file is the same, the file is exactly the one that was published.</p>

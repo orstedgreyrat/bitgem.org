@@ -3,7 +3,7 @@
 <title>ドキュメント - Bitgem</title>
 <meta name="description" content="Bitgem Wallet、Bitgem Miner、Bitgem ノードの使い方。">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">ノードを動かす</h2>
-  <p>ノードはブロックチェーン全体を保持し、すべてのブロックを自分で検証します。ウォレットとマイナーにはすでにノードが含まれています。ここはノードだけを使いたい人向けです。</p>
+  <p>ノードはブロックチェーンをダウンロードし、すべてのブロックを自分で検証します。ウォレットとマイナーにはすでにノードが含まれています。ここはノードだけを使いたい人向けです。</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>ほかのノードがあなたのノードに接続できるようにするには、ルーターまたはファイアウォールでポート <code>24444</code> (TCP) を開きます。</p>
+  <h3 id="archive">アーカイブノードを動かす</h3>
+  <p>通常のノードは、およそ直近 1 年分のブロックを保持します。<b>アーカイブノード</b>は最初のブロックからすべてを保持するため、Bitgem の完全な履歴が 1 台のサーバーに依存することはありません。誰でも動かせます。<code>-keepyear=0</code> を付けてください。</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>早めに始めてください。およそ 1 年より古いブロックは、ほかのアーカイブノードからしかダウンロードできません。アーカイブを共有するには、上記のポートを開放してください。必要なディスク容量は毎年増え、ネットワークが混雑すると年に数百 GB になることもあります。報酬はありません。</p>
 
   <h2 id="check">ダウンロードを確認する</h2>
   <p>各リリースには、ダウンロードごとのフィンガープリントを記した <code>SHA256SUMS</code> ファイルがあります。お手元のファイルのフィンガープリントが一致すれば、公開されたものとまったく同じファイルです。</p>

@@ -3,7 +3,7 @@
 <title>Dokumentasi - Bitgem</title>
 <meta name="description" content="Cara memakai Bitgem Wallet, Bitgem Miner, dan node Bitgem.">
 <link rel="icon" type="image/png" href="/img/gem-icon-32.png">
-<link rel="stylesheet" href="/site.css?v=7">
+<link rel="stylesheet" href="/site.css?v=8">
 <link rel="alternate" hreflang="en" href="https://bitgem.org/docs.html">
 <link rel="alternate" hreflang="ar" href="https://bitgem.org/ar/docs.html">
 <link rel="alternate" hreflang="id" href="https://bitgem.org/id/docs.html">
@@ -62,10 +62,15 @@
   <pre dir="ltr">./bitgem-miner-cli --address gem1... --threads 8</pre>
 
   <h2 id="node">Jalankan node</h2>
-  <p>Node menyimpan seluruh blockchain dan memeriksa setiap blok sendiri. Dompet dan miner sudah menyertakannya; bagian ini untuk mereka yang hanya menginginkan node.</p>
+  <p>Node mengunduh blockchain dan memeriksa setiap blok sendiri. Dompet dan miner sudah menyertakannya; bagian ini untuk mereka yang hanya menginginkan node.</p>
   <pre dir="ltr">./bitgemd        # Linux
 bitgemd.exe      # Windows</pre>
   <p>Agar node lain bisa tersambung ke node Anda, buka port <code>24444</code> (TCP) di router atau firewall Anda.</p>
+  <h3 id="archive">Jalankan node arsip</h3>
+  <p>Node biasa menyimpan blok sekitar satu tahun terakhir. <b>Node arsip</b> menyimpan semua blok sejak blok pertama, sehingga riwayat lengkap Bitgem tidak pernah bergantung pada satu server. Siapa pun boleh menjalankannya; tambahkan <code>-keepyear=0</code>:</p>
+  <pre dir="ltr">./bitgemd -keepyear=0        # Linux
+bitgemd.exe -keepyear=0      # Windows</pre>
+  <p>Mulailah lebih awal: blok yang lebih lama dari sekitar satu tahun hanya bisa diunduh dari node arsip lain. Untuk membagikan arsip Anda, buka port di atas. Kebutuhan ruang disk bertambah setiap tahun, bisa sampai ratusan GB per tahun jika jaringan ramai, dan tidak ada bayaran untuk menjalankannya.</p>
 
   <h2 id="check">Periksa unduhan</h2>
   <p>Setiap rilis memiliki berkas <code>SHA256SUMS</code> berisi sidik jari setiap unduhan. Jika sidik jari berkas Anda sama, berarti berkas itu persis sama dengan yang diterbitkan.</p>
