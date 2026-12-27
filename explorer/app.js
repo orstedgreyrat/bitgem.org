@@ -57,6 +57,10 @@ function notice(text, bad) {
   n.classList.toggle("err", !!bad);
 }
 
+// Who found a pool block: the validator whose pool it is, or everybody who mines together.
+const poolName = (b, open = "Mined together") => b.validator ? esc(b.validator.name) : open;
+const poolTip = b => `${b.validator ? `Pool of the validator ${esc(b.validator.name)}` : "Mined together"}, ${b.members} member${b.members === 1 ? "" : "s"}`;
+
 // Colours of the waiting blocks: the higher the fee, the warmer, as mempool.space does it.
 // Bitgem wallets pay 10 ors/vB while blocks have room, so that is still green.
 const FEE_STEPS = [1, 3, 6, 10, 15, 20, 30, 40, 60, 80, 100, 150, 200, 300, 500, 1000];
@@ -153,7 +157,7 @@ function paintHome() {
       <div class="fees">${short(b.fees)} GEM</div>
       <div class="txs">${num(b.txs)} transaction${b.txs === 1 ? "" : "s"}</div>
       <div class="when">${ago(b.time)}</div>
-      ${b.pool ? `<div class="who">Mined together · ${b.members}</div>` : `<div class="who mono">${esc(cut(b.miner, 9, 4))}</div>`}
+      ${b.pool ? `<div class="who" title="${poolTip(b)}">${poolName(b)} · ${b.members}</div>` : `<div class="who mono">${esc(cut(b.miner, 9, 4))}</div>`}
     </a>`).join("");
 
   const f = s.fees, typ = v => { const o = Math.ceil(v * s.typicalVSize); return o < 100000 ? `${num(o)} ors` : `${short(o)} GEM`; };
@@ -192,7 +196,7 @@ function paintHome() {
   $("#recent-blocks").innerHTML = `<colgroup><col style="width:15%"><col style="width:24%"><col style="width:31%"><col style="width:11%"><col style="width:19%"></colgroup>
     <tr><th>Height</th><th>Mined</th><th>Miner</th><th class="r">TXs</th><th class="r">Size</th></tr>` +
     s.blocks.slice(0, 6).map(b => `<tr><td><a href="#/block/${b.height}">${num(b.height)}</a></td><td>${agoShort(b.time)}</td>
-      <td>${b.pool ? `<span class="badge pool">Together · ${b.members}</span>` : `<a class="mono small" href="#/address/${esc(b.miner)}">${esc(cut(b.miner, 9, 4))}</a>`}</td>
+      <td>${b.pool ? `<span class="badge pool" title="${poolTip(b)}">${poolName(b, "Together")} · ${b.members}</span>` : `<a class="mono small" href="#/address/${esc(b.miner)}">${esc(cut(b.miner, 9, 4))}</a>`}</td>
       <td class="r">${num(b.txs)}</td><td class="r">${bytes(b.size)}</td></tr>`).join("");
   $("#recent-txs").innerHTML = `<colgroup><col style="width:44%"><col style="width:28%"><col style="width:28%"></colgroup>
     <tr><th>TXID</th><th class="r">Amount</th><th class="r">Fee</th></tr>` +
@@ -305,7 +309,7 @@ async function blocks(from) {
     <colgroup><col style="width:11%"><col style="width:17%"><col style="width:22%"><col style="width:14%"><col style="width:14%"><col style="width:10%"><col style="width:12%"></colgroup>
     <tr><th>Height</th><th>Mined</th><th>Miner</th><th class="r">Median fee</th><th class="r">Fees</th><th class="r">TXs</th><th class="r">Size</th></tr>
     ${list.map(b => `<tr><td><a href="#/block/${b.height}">${num(b.height)}</a></td><td title="${when(b.time)}">${ago(b.time)}</td>
-      <td>${b.pool ? `<span class="badge pool">Mined together · ${b.members}</span>` : `<a class="mono small" href="#/address/${esc(b.miner)}">${esc(cut(b.miner, 10, 5))}</a>`}</td>
+      <td>${b.pool ? `<span class="badge pool" title="${poolTip(b)}">${poolName(b)} · ${b.members}</span>` : `<a class="mono small" href="#/address/${esc(b.miner)}">${esc(cut(b.miner, 10, 5))}</a>`}</td>
       <td class="r">${ratePill(b.medianRate)}</td><td class="r">${short(b.fees)} <span class="unit">GEM</span></td><td class="r">${num(b.txs)}</td><td class="r">${bytes(b.size)}</td></tr>`).join("")}
   </table></div>
   <div class="pager">${top < tip ? `<a href="#/blocks/${Math.min(tip, top + 15)}">‹ Newer</a>` : `<span>‹ Newer</span>`}
@@ -351,7 +355,7 @@ async function block(id, page) {
   const d = await api(`block/${encodeURIComponent(id)}?page=${Number(page) || 0}`);
   const b = d.block, pages = Math.ceil(d.txCount / 25), p = d.page;
   const miner = b.pool
-    ? `<span class="badge pool">Mined together</span> paid ${num(d.paid.length)} members`
+    ? `<span class="badge pool" title="${poolTip(b)}">${poolName(b)}</span> paid ${num(b.members)} member${b.members === 1 ? "" : "s"}`
     : d.paid.length ? `<a class="mono" href="#/address/${esc(d.paid[0].address)}" title="${esc(d.paid[0].address)}">${esc(cut(d.paid[0].address, 14, 10))}</a>` : "—";
   view.innerHTML = `
   <div class="page-head">
