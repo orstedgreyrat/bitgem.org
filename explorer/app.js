@@ -447,7 +447,7 @@ let rewardYears = 30;
 async function rewards() {
   await loadSummary();
   const s = summary, p = rewardPlan(), here = planAt(s.height);
-  const [stake, real, birth] = await Promise.all([api("validators").then(v => v.stake, () => null), api("holders").then(d => d.total, () => here.mined), api("block/0").then(d => d.block.time, () => s.tipTime - s.height * s.blockSeconds)]);
+  const [stake, real, start] = await Promise.all([api("validators").then(v => v.stake, () => null), api("holders").then(d => d.total, () => here.mined), api("start").catch(() => null)]);
   const time = h => s.tipTime + (h - s.height) * s.blockSeconds;
   const month = h => new Date(time(h) * 1000).toLocaleDateString("en-US", { month: "short", year: "numeric" });
   const year = h => new Date(time(h) * 1000).getFullYear();
@@ -476,8 +476,8 @@ async function rewards() {
     document.querySelectorAll("#ranges button").forEach(b => { const on = b.dataset.years === String(rewardYears); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     const legend = $("#plot-legend");
     if (rewardYears === "days") {
-      legend.innerHTML = `<span><i style="background:${MINED}"></i>Coins mined</span><span><i style="background:${PAY}"></i>Reward per block for the miner</span><span><i style="background:${VALID}"></i>For validators</span><span class="dim">Dashed: expected</span>`;
-      return plotFirst($("#plot"), { birth, height: s.height, tip: s.tipTime, seconds: s.blockSeconds, real, started: !stake || stake.started });
+      legend.innerHTML = `<span><i style="background:${MINED}"></i>Coins mined</span><span><i style="background:${PAY}"></i>Reward per block for the miner</span><span><i style="background:${VALID}"></i>For validators</span><span class="dim">Dashed: expected. Tokyo time</span>`;
+      return plotFirst($("#plot"), { start, height: s.height, tip: s.tipTime, seconds: s.blockSeconds, real, started: !stake || stake.started });
     }
     legend.innerHTML = years;
     const last = rewardYears ? Math.min(p.end, s.height + rewardYears * 365.25 * 86400 / s.blockSeconds) : p.end;
@@ -548,22 +548,32 @@ function plotRewards(canvas, pts, last, now, time, marks, started) {
 }
 
 /** The first 30 days from block 0, in GEM: the coins above, the reward of a block below. Two scales, so two charts over the same days. */
-function plotFirst(canvas, { birth, height, tip, seconds, real, started }) {
+function plotFirst(canvas, { start, height, tip, seconds, real, started }) {
+  const birth = start ? start.birth : tip - height * seconds;
   const narrow = innerWidth < 600, end = birth + 30 * 86400, until = Math.min(tip, end);
   canvas.style.height = narrow ? "420px" : "480px";
   const { g, w, h } = sharp(canvas), tiny = w < 310, left = narrow ? 52 : 62, right = 16, top = 20, bottom = 26, gap = 44;
   const low = h - bottom, split = top + Math.round((low - top - gap) * .6), second = split + gap;
-  // The blocks so far are spread evenly over their time, those to come follow at the usual pace.
-  const blockAt = t => t <= tip ? Math.max(0, Math.round(height * (t - birth) / Math.max(1, tip - birth))) : height + Math.round((t - tip) / seconds);
+  // The blocks so far have their own time; a clock that ran back is held at the time before. Those to come follow at the usual pace.
+  const times = [];
+  if (start) for (const a of start.after.slice(0, height + 1)) times.push(Math.max(birth + a, times.length ? times[times.length - 1] : 0));
+  else for (let b = 0; b <= height; b++) times.push(birth + b * seconds);
+  const blockAt = t => {
+    if (t > tip) return height + Math.floor((t - tip) / seconds);
+    let a = 0, z = times.length - 1;
+    while (a < z) { const m = (a + z + 1) >> 1; if (times[m] <= t) a = m; else z = m - 1; }
+    return a;
+  };
   const planned = planAt(height).mined, share = planned ? real / planned : 1;
   const mined = b => { const m = planAt(b).mined; return b <= height ? m * share : real + (m - planned) * (started ? 1 : .9); };
   // Block 0 paid nothing. planAt(b) gives what the block after b pays.
   const pay = b => b < 1 ? 0 : planAt(b - 1).pay;
   const most = mined(blockAt(end)), step = [2.5e4, 5e4, 1e5, 2e5, 2.5e5, 5e5, 1e6].map(n => n * COIN).find(n => most / n <= 6) || 1e6 * COIN, max = Math.ceil(most / step) * step, high = 80 * COIN;
   const X = t => left + (w - left - right) * (t - birth) / (end - birth), Y = v => top + (split - top) * (1 - v / max), R = v => second + (low - second) * (1 - v / high);
-  const day = t => new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const zone = { timeZone: "Asia/Tokyo" }, day = t => new Date(t * 1000).toLocaleDateString("en-US", { ...zone, month: "short", day: "numeric" });
+  const clock = t => new Date(t * 1000).toLocaleTimeString("en-GB", { ...zone, hour: "2-digit", minute: "2-digit" });
   // By the calendar: the date of block 0 is day 0, the next date is day 1.
-  const midnight = t => new Date(t * 1000).setHours(0, 0, 0, 0), dayNumber = t => Math.round((midnight(t) - midnight(birth)) / 864e5);
+  const date = t => Math.floor((t + 9 * 3600) / 86400), dayNumber = t => date(t) - date(birth);
   g.font = "12px system-ui, sans-serif"; g.lineWidth = 1;
   const rule = (y, text) => { g.strokeStyle = "#2d3150"; g.beginPath(); g.moveTo(left, Math.round(y) + .5); g.lineTo(w - right, Math.round(y) + .5); g.stroke(); g.fillStyle = "#9aa0b8"; g.textAlign = "right"; g.fillText(text, left - 8, y + 4); };
   for (let v = 0; v <= max; v += step) rule(Y(v), num(v / COIN));
@@ -573,18 +583,18 @@ function plotFirst(canvas, { birth, height, tip, seconds, real, started }) {
   for (let d = 0; d <= 30; d += tiny ? 15 : narrow ? 10 : 5) { const x = X(birth + d * 86400); g.fillText(day(birth + d * 86400), Math.min(w - right - 14, x), h - 6); }
   const line = (from, to, y, colour, dashed) => {
     if (to <= from) return;
-    g.beginPath(); for (let i = 0; i <= 60; i++) { const at = from + (to - from) * i / 60; i ? g.lineTo(X(at), y(at)) : g.moveTo(X(at), y(at)); }
+    g.beginPath(); for (let i = 0; i <= 200; i++) { const at = from + (to - from) * i / 200; i ? g.lineTo(X(at), y(at)) : g.moveTo(X(at), y(at)); }
     g.setLineDash(dashed ? [7, 5] : []); g.strokeStyle = colour; g.lineWidth = 2; g.lineJoin = "round"; g.stroke(); g.setLineDash([]);
   };
   const dot = (t, y, colour) => { g.beginPath(); g.arc(X(t), y, 5, 0, 7); g.fillStyle = colour; g.fill(); g.strokeStyle = "#1d1f31"; g.lineWidth = 2; g.stroke(); };
   const say = (text, x, y, align = "left") => { g.fillStyle = "#fff"; g.textAlign = align; g.fillText(text, x, y); };
   const M = t => Y(mined(blockAt(t))), P = t => R(minerPart(pay(blockAt(t)))), V = t => R(pay(Math.max(1, blockAt(t))) / 10), none = () => R(0);
   line(birth, until, M, MINED); line(until, end, M, MINED, true);
-  const paid = birth + (tip - birth) / Math.max(1, height); // block 1
+  const paid = times[1] ?? birth;
   g.beginPath(); g.moveTo(X(birth), R(0)); g.lineTo(X(paid), P(paid)); g.strokeStyle = PAY; g.lineWidth = 2; g.stroke();
   line(paid, until, P, PAY); line(until, end, P, PAY, true);
   if (!started) { line(birth, until, none, VALID); line(until, end, V, VALID, true); }
-  dot(birth, Y(0), MINED); say(`Block 0, ${day(birth)}: 0 GEM`, X(birth) - 4, Y(0) + 18);
+  dot(birth, Y(0), MINED); say(`Block 0, ${day(birth)}, ${clock(birth)}: 0 GEM`, X(birth) - 4, Y(0) + 18);
   dot(birth, R(0), PAY);
   if (tip < end) {
     dot(until, M(until), MINED); say(`Now ${num(real / COIN)} GEM${narrow ? "" : `, block ${num(height)}`}`, X(until) + (X(until) < w * .5 ? 12 : -12), M(until) + (X(until) < w * .5 ? 12 : -8), X(until) < w * .5 ? "left" : "right");
@@ -601,10 +611,11 @@ function plotFirst(canvas, { birth, height, tip, seconds, real, started }) {
     const x = e.clientX - canvas.getBoundingClientRect().left;
     clear();
     if (x < left - 6 || x > w - right + 6) return;
-    const t = Math.max(birth, Math.min(end, birth + (end - birth) * (x - left) / (w - left - right))), b = blockAt(t), ahead = b > height;
+    const at = Math.max(birth, Math.min(end, birth + (end - birth) * (x - left) / (w - left - right))), b = blockAt(at), ahead = at > tip;
+    const t = ahead ? at : times[b]; // a block that is there shows its own time
     g.strokeStyle = "#6b7090"; g.lineWidth = 1; g.beginPath(); g.moveTo(X(t), top); g.lineTo(X(t), split); g.moveTo(X(t), second); g.lineTo(X(t), low); g.stroke();
     dot(t, M(t), MINED); dot(t, R(minerPart(pay(b))), PAY);
-    showTip(e, `<b>${new Date(t * 1000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</b><br>${ahead ? "About " : ""}${num(mined(b) / COIN)} GEM mined<br>${gem(minerPart(pay(b)), 2)} GEM per block for the miner<br><span class="dim">${ahead ? "Expected, about block" : "Block"} ${num(b)}, day ${dayNumber(t)}</span>`);
+    showTip(e, `<b>${new Date(t * 1000).toLocaleDateString("en-US", { ...zone, month: "long", day: "numeric", year: "numeric" })}, ${clock(t)}</b><br><span class="dim">Tokyo time, day ${dayNumber(t)}</span><br>${ahead ? "About " : ""}${num(mined(b) / COIN)} GEM mined<br>${gem(minerPart(pay(b)), 2)} GEM per block for the miner<br><span class="dim">${ahead ? "Expected, about block" : "Block"} ${num(b)}</span>`);
   };
 }
 
