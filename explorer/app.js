@@ -163,9 +163,8 @@ function paintHome() {
 
   const f = s.fees, typ = v => { const o = Math.ceil(v * s.typicalVSize); return o < 100000 ? `${num(o)} ors` : `${short(o)} GEM`; };
   $("#fees").innerHTML = `
-    <div class="priority"><span>No priority</span><span>Low priority</span><span>Medium priority</span><span>High priority</span></div>
-    <div class="fees4">${[f.none, f.low, f.medium, f.high].map(v => `<div><div class="v">${ratePill(v)}</div><div class="g">${typ(v)}</div></div>`).join("")}</div>
-    <div class="dim small" style="text-align:center;margin-top:10px">Below: the fee of a usual payment, ${num(s.typicalVSize)} vB</div>`;
+    <div class="priority"><span>No Priority</span><i></i><div><span>Low Priority</span><span>Medium Priority</span><span>High Priority</span></div></div>
+    <div class="fees4">${[f.none, f.low, f.medium, f.high].map((v, i) => `${i === 1 ? "<i></i>" : ""}<div><div class="v">${ratePill(v)}</div><div class="g" title="The fee of a usual payment, ${num(s.typicalVSize)} vB">${typ(v)}</div></div>`).join("")}</div>`;
 
   paintPace();
 
