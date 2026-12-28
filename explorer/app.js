@@ -211,7 +211,7 @@ function paintPace() {
     const last = s.height ? minerPart(planAt(s.height - 1).pay) : 0, next = minerPart(planAt(s.height).pay);
     // When it is expected; once that has passed, now.
     const at = new Date(Math.max(s.tipTime + s.blockSeconds, now()) * 1000), zone = { timeZone: "Asia/Tokyo" };
-    const when = `${at.toLocaleDateString("en-US", { ...zone, month: "short", day: "numeric" })}, ${at.toLocaleTimeString("en-GB", { ...zone, hour: "2-digit", minute: "2-digit" })}`;
+    const when = `${at.toLocaleDateString("ja-JP", { ...zone, year: "2-digit", month: "2-digit", day: "2-digit" })} ${at.toLocaleTimeString("en-GB", { ...zone, hour: "2-digit", minute: "2-digit" })}`;
     $("#pace").innerHTML = `
     ${bar}
     <div class="three">
