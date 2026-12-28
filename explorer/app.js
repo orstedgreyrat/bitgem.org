@@ -632,7 +632,7 @@ async function holders() {
   <div class="cards4 cards5">
     <div class="card"><div class="d">Mined so far</div><div class="v">${num(d.total / COIN)} <span class="unit">GEM</span></div><div class="d">${(Math.floor(10000 * d.total / MOST) / 100).toFixed(2)}% of the max supply</div></div>
     <div class="card"><div class="d">Max supply</div><div class="v">${num(MOST / COIN)} <span class="unit">GEM</span></div><div class="d">Never more</div></div>
-    <div class="card"><div class="d">Addresses with GEM</div><div class="v">${num(d.count)}</div></div>
+    <div class="card"><div class="d">Total holders</div><div class="v">${num(d.count)}</div><div class="d">Addresses with GEM</div></div>
     <div class="card"><div class="d">In the 10 largest</div><div class="v">${part(d.top10).toFixed(1)}%</div></div>
     <div class="card"><div class="d">Locked in stakes</div><div class="v">${num(d.staked / COIN)} <span class="unit">GEM</span></div></div>
   </div>
