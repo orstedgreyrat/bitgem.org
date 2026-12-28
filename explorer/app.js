@@ -175,13 +175,12 @@ function paintHome() {
   $("#stats").innerHTML = `
     <div class="three" style="margin-top:0">
       <div><div class="stat-title">Minimum fee</div><div class="v" style="margin-top:6px">${ratePill(m.minimum)}</div></div>
-      <div><div class="stat-title">Memory usage</div><div class="mem-bar"><i style="width:${used.toFixed(1)}%"></i><span>${bytes(m.usage)} / ${bytes(m.limit)}</span></div></div>
+      <div><div class="stat-title">Memory Usage</div><div class="mem-bar"><i style="width:${used.toFixed(1)}%;background:${used > 80 ? "#dc3545" : used > 50 ? "#c98500" : "#1d9e75"}"></i><span>${megabytes(m.usage)} / ${megabytes(m.limit)}</span></div></div>
       <div><div class="stat-title">Unconfirmed</div><div class="v" style="margin-top:6px">${num(m.count)} <span class="unit">TXs</span></div></div>
     </div>
-    <div class="stat-title" style="text-align:center;margin:18px 0 4px">Incoming transactions</div>
-    <canvas id="incoming" height="230"></canvas>
-    <div class="dim small" style="text-align:center">New payments per second, the last hour</div>`;
-  drawIncoming($("#incoming"), s.history);
+    <div class="stat-title" style="text-align:center;margin:20px 0 6px">Incoming Transactions</div>
+    <canvas id="incoming" role="img" aria-label="Virtual bytes of new payments per second, up to two hours back"></canvas>`;
+  drawIncoming($("#incoming"), s.history, (s.blockVSize || 1000000) / s.blockSeconds);
 
   const nextSize = s.next.reduce((a, t) => a + t.v, 0);
   $("#next-info").textContent = s.next.length ? `· ${num(s.next.length)} transactions · ${bytes(nextSize)}` : "";
@@ -244,30 +243,71 @@ function sharp(canvas) {
   return { g, w, h };
 }
 
-function drawIncoming(canvas, history) {
-  canvas.style.height = "230px";
+const megabytes = b => b >= 1e6 ? Math.round(b / 1e6) + " MB" : bytes(b);
+
+// Where the pointer is on the chart, kept while the page draws it again with new numbers.
+let incomingAt = null;
+/** New payments in virtual bytes per second. What the blocks have room for is the white line. */
+function drawIncoming(canvas, history, room) {
+  canvas.style.height = innerWidth < 600 ? "240px" : "320px";
   const { g, w, h } = sharp(canvas);
-  const pts = history.slice(1);
-  const left = 44, bottom = 22, top = 10, max = Math.max(1, ...pts.map(p => p.i)) * 1.15;
-  g.font = "12px system-ui, sans-serif";
-  g.strokeStyle = "#2d3150"; g.fillStyle = "#6b7090"; g.setLineDash([2, 3]);
-  for (let k = 0; k <= 4; k++) {
-    const y = top + (h - top - bottom) * k / 4;
-    g.beginPath(); g.moveTo(left, y); g.lineTo(w, y); g.stroke();
-    g.fillText((max * (1 - k / 4)).toFixed(max < 4 ? 1 : 0), 4, y + 4);
+  const pts = history.map(p => ({ t: p.t, v: p.v ?? 0 }));
+  const left = 48, right = 10, bottom = 30, top = 14, until = pts.length ? pts[pts.length - 1].t : Math.floor(now());
+  const span = Math.min(7200, Math.max(1800, pts.length ? until - pts[0].t : 0)), from = until - span;
+  // The scale follows the payments; without any it shows the room in the blocks.
+  const peak = Math.max(0, ...pts.map(p => p.v)), want = peak ? Math.max(peak * 1.1, 10) : room * 1.2;
+  const rough = want / 6, ten = 10 ** Math.floor(Math.log10(rough)), step = [1, 2, 5, 10].map(n => n * ten).find(n => n >= rough), max = Math.ceil(want / step) * step;
+  const X = t => left + (w - left - right) * (t - from) / span, Y = v => top + (h - top - bottom) * (1 - v / max);
+  g.font = "12.5px system-ui, sans-serif";
+  g.lineWidth = 1;
+  g.setLineDash([1, 2]);
+  g.textAlign = "right";
+  for (let v = 0; v <= max + step / 2; v += step) {
+    const y = Math.round(Y(v)) + .5;
+    if (v) { g.strokeStyle = "#4a4f6e"; g.beginPath(); g.moveTo(left, y); g.lineTo(w - right, y); g.stroke(); }
+    g.fillStyle = "#6b7090"; g.fillText(num(v), left - 9, y + 4);
   }
   g.setLineDash([]);
-  if (pts.length < 2) { g.fillText("Collecting, a point every 10 seconds…", left + 10, h / 2); return; }
-  const t0 = pts[0].t, t1 = pts[pts.length - 1].t, span = Math.max(1, t1 - t0);
-  const X = t => left + (w - left - 6) * (t - t0) / span, Y = v => top + (h - top - bottom) * (1 - v / max);
-  g.beginPath();
-  pts.forEach((p, k) => k ? g.lineTo(X(p.t), Y(p.i)) : g.moveTo(X(p.t), Y(p.i)));
-  g.strokeStyle = "#2fc292"; g.lineWidth = 2; g.stroke();
-  g.fillStyle = "#6b7090";
-  for (const t of [t0, t0 + span / 2, t1]) {
-    const label = new Date(t * 1000).toLocaleTimeString("en-GB", span < 600 ? { hour: "2-digit", minute: "2-digit", second: "2-digit" } : { hour: "2-digit", minute: "2-digit" });
-    g.fillText(label, Math.min(w - g.measureText(label).width - 2, Math.max(left, X(t) - g.measureText(label).width / 2)), h - 5);
+  g.strokeStyle = "#6b7090";
+  g.beginPath(); g.moveTo(left, Math.round(Y(0)) + .5); g.lineTo(w - right, Math.round(Y(0)) + .5); g.stroke();
+  g.textAlign = "center";
+  const every = [300, 600, 900, 1800, 3600].find(n => (w - left) / (span / n) >= 58) || 3600;
+  // Whole quarters and hours of the clock on the wall.
+  const zone = new Date(until * 1000).getTimezoneOffset() * 60;
+  for (let t = Math.ceil((from - zone) / every) * every + zone; t <= until; t += every) {
+    const x = Math.round(X(t)) + .5, d = new Date(t * 1000);
+    g.beginPath(); g.moveTo(x, Y(0)); g.lineTo(x, Y(0) + 5); g.stroke();
+    const whole = d.getMinutes() === 0;
+    g.font = (whole ? "700 " : "") + "12.5px system-ui, sans-serif"; g.fillStyle = whole ? "#9aa0b8" : "#6b7090";
+    if (x > left + 14 && x < w - 16) g.fillText(d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }), x, h - 6);
   }
+  if (pts.length > 1) {
+    // Green while the blocks have room for it, then yellow, orange and red.
+    const line = g.createLinearGradient(0, Y(room * 2.4), 0, Y(0)), at = m => 1 - m / 2.4;
+    for (const [m, colour] of [[2.4, "#e91e63"], [2, "#e91e63"], [1.7, "#fb8c00"], [1.3, "#fdd835"], [1.02, "#fdd835"], [1, "#7cb342"], [0, "#7cb342"]]) line.addColorStop(at(m), colour);
+    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(X(p.t), Y(p.v)) : g.moveTo(X(p.t), Y(p.v)));
+    g.strokeStyle = line; g.lineWidth = 3; g.lineJoin = "round"; g.stroke();
+  }
+  if (room < max) { g.setLineDash([10, 5]); g.strokeStyle = "#fff"; g.lineWidth = 2; g.beginPath(); g.moveTo(left, Y(room)); g.lineTo(w - right, Y(room)); g.stroke(); g.setLineDash([]); }
+  const picture = g.getImageData(0, 0, canvas.width, canvas.height);
+  const point = () => {
+    g.putImageData(picture, 0, 0);
+    if (!incomingAt || !pts.length) return hideTip();
+    const r = canvas.getBoundingClientRect(), t = from + (incomingAt.x - r.left - left) / (w - left - right) * span;
+    if (t < from - span * .03 || t > until + span * .03) return hideTip();
+    const p = pts.reduce((a, b) => Math.abs(b.t - t) < Math.abs(a.t - t) ? b : a), colour = p.v <= room ? "#7cb342" : p.v <= room * 1.5 ? "#fdd835" : p.v <= room * 2 ? "#fb8c00" : "#e91e63";
+    g.setLineDash([4, 3]); g.strokeStyle = "#c8cbd9"; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(Math.round(X(p.t)) + .5, top); g.lineTo(Math.round(X(p.t)) + .5, Y(0)); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.arc(X(p.t), Y(p.v), 5, 0, 7); g.fillStyle = colour; g.fill(); g.strokeStyle = "#1d1f31"; g.lineWidth = 2; g.stroke();
+    showTip({ clientX: 0, clientY: 0 }, `<b>${new Date(p.t * 1000).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</b><div class="tip-row"><i style="background:${colour}"></i><span>${num(p.v)} <span class="unit">vB/s</span></span></div>`);
+    // Beside the line, on the side that has room, and inside the chart.
+    const x = r.left + X(p.t), wide = tipEl.offsetWidth;
+    tipEl.style.left = Math.max(4, x - wide - 14 > r.left ? x - wide - 14 : Math.min(innerWidth - wide - 4, x + 14)) + "px";
+    tipEl.style.top = r.top + top + "px";
+  };
+  canvas.onpointerdown = canvas.onpointermove = e => { incomingAt = { x: e.clientX }; point(); };
+  canvas.onpointerleave = canvas.onpointercancel = () => { incomingAt = null; point(); };
+  if (incomingAt) point();
 }
 
 // The next block as squares, one per payment, sized by its bytes and coloured by its fee: like mempool.space's view of a block.
