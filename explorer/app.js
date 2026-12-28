@@ -477,7 +477,7 @@ async function rewards() {
     const legend = $("#plot-legend");
     if (rewardYears === "days") {
       legend.innerHTML = `<span><i style="background:${MINED}"></i>Coins mined</span><span><i style="background:${PAY}"></i>Reward per block for the miner</span><span><i style="background:${VALID}"></i>For validators</span><span class="dim">Dashed: expected. Tokyo time</span>`;
-      return plotFirst($("#plot"), { start, height: s.height, tip: s.tipTime, seconds: s.blockSeconds, real, started: !stake || stake.started });
+      return plotFirst($("#plot"), { start, opened: s.network === "main" ? OPENED : 0, height: s.height, tip: s.tipTime, seconds: s.blockSeconds, real, started: !stake || stake.started });
     }
     legend.innerHTML = years;
     const last = rewardYears ? Math.min(p.end, s.height + rewardYears * 365.25 * 86400 / s.blockSeconds) : p.end;
@@ -547,10 +547,12 @@ function plotRewards(canvas, pts, last, now, time, marks, started) {
   };
 }
 
-/** The first 30 days from block 0, in GEM: the coins above, the reward of a block below. Two scales, so two charts over the same days. */
-function plotFirst(canvas, { start, height, tip, seconds, real, started }) {
-  const birth = start ? start.birth : tip - height * seconds;
-  const narrow = innerWidth < 600, date = t => Math.floor((t + 9 * 3600) / 86400), end = (date(birth) + 30) * 86400 - 9 * 3600 - 1, until = Math.min(tip, end);
+// The programs of the main network could be downloaded from 24 December 2026, 14:30 UTC: 23:30 in Tokyo.
+const OPENED = 1798122600;
+/** The first 30 days, in GEM: the coins above, the reward of a block below. Two scales, so two charts over the same days. */
+function plotFirst(canvas, { start, opened, height, tip, seconds, real, started }) {
+  const birth = start ? start.birth : tip - height * seconds, zero = Math.max(birth, opened); // the chart starts here
+  const narrow = innerWidth < 600, date = t => Math.floor((t + 9 * 3600) / 86400), end = (date(zero) + 30) * 86400 - 9 * 3600 - 1, until = Math.min(tip, end);
   canvas.style.height = narrow ? "420px" : "480px";
   const { g, w, h } = sharp(canvas), tiny = w < 310, left = narrow ? 52 : 62, right = 16, top = 20, bottom = 26, gap = 44;
   const low = h - bottom, split = top + Math.round((low - top - gap) * .6), second = split + gap;
@@ -569,18 +571,18 @@ function plotFirst(canvas, { start, height, tip, seconds, real, started }) {
   // Block 0 paid nothing. planAt(b) gives what the block after b pays.
   const pay = b => b < 1 ? 0 : planAt(b - 1).pay;
   const most = mined(blockAt(end)), step = [2.5e4, 5e4, 1e5, 2e5, 2.5e5, 5e5, 1e6].map(n => n * COIN).find(n => most / n <= 6) || 1e6 * COIN, max = Math.ceil(most / step) * step, high = 80 * COIN;
-  const X = t => left + (w - left - right) * (t - birth) / (end - birth), Y = v => top + (split - top) * (1 - v / max), R = v => second + (low - second) * (1 - v / high);
+  const X = t => left + (w - left - right) * (t - zero) / (end - zero), Y = v => top + (split - top) * (1 - v / max), R = v => second + (low - second) * (1 - v / high);
   const zone = { timeZone: "Asia/Tokyo" }, day = t => new Date(t * 1000).toLocaleDateString("en-US", { ...zone, month: "short", day: "numeric" });
   const clock = t => new Date(t * 1000).toLocaleTimeString("en-GB", { ...zone, hour: "2-digit", minute: "2-digit" });
-  // By the calendar in Tokyo: the date of block 0 is day 1, the next date is day 2.
-  const dayNumber = t => date(t) - date(birth) + 1;
+  // By the calendar in Tokyo: the first date is day 1, the next date is day 2.
+  const dayNumber = t => date(t) - date(zero) + 1;
   g.font = "12px system-ui, sans-serif"; g.lineWidth = 1;
   const rule = (y, text) => { g.strokeStyle = "#2d3150"; g.beginPath(); g.moveTo(left, Math.round(y) + .5); g.lineTo(w - right, Math.round(y) + .5); g.stroke(); g.fillStyle = "#9aa0b8"; g.textAlign = "right"; g.fillText(text, left - 8, y + 4); };
   for (let v = 0; v <= max; v += step) rule(Y(v), num(v / COIN));
   for (const v of [0, 20, 40, 60, 80]) rule(R(v * COIN), v);
   g.textAlign = "left"; g.fillStyle = "#9aa0b8"; g.fillText("GEM per block", left, second - 9);
   g.textAlign = "center";
-  for (let d = 0; d < 30; d += tiny ? 15 : narrow ? 10 : 5) g.fillText(day(birth + d * 86400), X(birth + d * 86400), h - 6);
+  for (let d = 0; d < 30; d += tiny ? 15 : narrow ? 10 : 5) g.fillText(day(zero + d * 86400), X(zero + d * 86400), h - 6);
   g.fillText(day(end), w - right - 14, h - 6);
   const line = (from, to, y, colour, dashed) => {
     if (to <= from) return;
@@ -590,13 +592,13 @@ function plotFirst(canvas, { start, height, tip, seconds, real, started }) {
   const dot = (t, y, colour) => { g.beginPath(); g.arc(X(t), y, 5, 0, 7); g.fillStyle = colour; g.fill(); g.strokeStyle = "#1d1f31"; g.lineWidth = 2; g.stroke(); };
   const say = (text, x, y, align = "left") => { g.fillStyle = "#fff"; g.textAlign = align; g.fillText(text, x, y); };
   const M = t => Y(mined(blockAt(t))), P = t => R(minerPart(pay(blockAt(t)))), V = t => R(pay(Math.max(1, blockAt(t))) / 10), none = () => R(0);
-  line(birth, until, M, MINED); line(until, end, M, MINED, true);
-  const paid = times[1] ?? birth;
-  g.beginPath(); g.moveTo(X(birth), R(0)); g.lineTo(X(paid), P(paid)); g.strokeStyle = PAY; g.lineWidth = 2; g.stroke();
+  line(zero, until, M, MINED); line(until, end, M, MINED, true);
+  const paid = Math.max(zero, times[1] ?? zero);
+  g.beginPath(); g.moveTo(X(zero), R(0)); g.lineTo(X(paid), R(0)); g.lineTo(X(paid), P(paid)); g.strokeStyle = PAY; g.lineWidth = 2; g.stroke();
   line(paid, until, P, PAY); line(until, end, P, PAY, true);
-  if (!started) { line(birth, until, none, VALID); line(until, end, V, VALID, true); }
-  dot(birth, Y(0), MINED); say(`Block 0, ${day(birth)}, ${clock(birth)}: 0 GEM`, X(birth) - 4, Y(0) + 18);
-  dot(birth, R(0), PAY);
+  if (!started) { line(zero, until, none, VALID); line(until, end, V, VALID, true); }
+  dot(zero, Y(0), MINED); say(`${day(zero)}, ${clock(zero)}: 0 GEM`, X(zero) - 4, Y(0) + 18);
+  dot(zero, R(0), PAY);
   if (tip < end) {
     dot(until, M(until), MINED); say(`Now ${num(real / COIN)} GEM${narrow ? "" : `, block ${num(height)}`}`, X(until) + (X(until) < w * .5 ? 12 : -12), M(until) + (X(until) < w * .5 ? 12 : -8), X(until) < w * .5 ? "left" : "right");
     dot(until, P(until), PAY); say(`Now ${gem(minerPart(pay(height)), 2)} GEM`, Math.min(X(until) + 2, w - right - (tiny ? 150 : 190)), P(until) + 20);
@@ -612,11 +614,11 @@ function plotFirst(canvas, { start, height, tip, seconds, real, started }) {
     const x = e.clientX - canvas.getBoundingClientRect().left;
     clear();
     if (x < left - 6 || x > w - right + 6) return;
-    const at = Math.max(birth, Math.min(end, birth + (end - birth) * (x - left) / (w - left - right))), b = blockAt(at), ahead = at > tip;
-    const t = ahead ? at : times[b]; // a block that is there shows its own time
+    const at = Math.max(zero, Math.min(end, zero + (end - zero) * (x - left) / (w - left - right))), b = blockAt(at), ahead = at > tip;
+    const t = ahead ? at : Math.max(zero, times[b]); // a block that is there shows its own time
     g.strokeStyle = "#6b7090"; g.lineWidth = 1; g.beginPath(); g.moveTo(X(t), top); g.lineTo(X(t), split); g.moveTo(X(t), second); g.lineTo(X(t), low); g.stroke();
     dot(t, M(t), MINED); dot(t, R(minerPart(pay(b))), PAY);
-    showTip(e, `<b>${new Date(t * 1000).toLocaleDateString("en-US", { ...zone, month: "long", day: "numeric", year: "numeric" })}, ${clock(t)}</b><br><span class="dim">Tokyo time, day ${dayNumber(t)}</span><br>${ahead ? "About " : ""}${num(mined(b) / COIN)} GEM mined<br>${gem(minerPart(pay(b)), 2)} GEM per block for the miner<br><span class="dim">${ahead ? "Expected, about block" : "Block"} ${num(b)}</span>`);
+    showTip(e, `<b>${new Date(t * 1000).toLocaleDateString("en-US", { ...zone, month: "long", day: "numeric", year: "numeric" })}, ${clock(t)}</b><br><span class="dim">Tokyo time, day ${dayNumber(t)}</span><br>${ahead ? "About " : ""}${num(mined(b) / COIN)} GEM mined<br>${gem(minerPart(pay(b)), 2)} GEM per block for the miner<br><span class="dim">${ahead ? "Expected, about block" : "Block"} ${num(b)}${b === 0 && opened ? ", downloads open" : ""}</span>`);
   };
 }
 
