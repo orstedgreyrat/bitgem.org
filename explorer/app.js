@@ -550,7 +550,7 @@ function plotRewards(canvas, pts, last, now, time, marks, started) {
 /** The first 30 days from block 0, in GEM: the coins above, the reward of a block below. Two scales, so two charts over the same days. */
 function plotFirst(canvas, { start, height, tip, seconds, real, started }) {
   const birth = start ? start.birth : tip - height * seconds;
-  const narrow = innerWidth < 600, end = birth + 30 * 86400, until = Math.min(tip, end);
+  const narrow = innerWidth < 600, date = t => Math.floor((t + 9 * 3600) / 86400), end = (date(birth) + 30) * 86400 - 9 * 3600 - 1, until = Math.min(tip, end);
   canvas.style.height = narrow ? "420px" : "480px";
   const { g, w, h } = sharp(canvas), tiny = w < 310, left = narrow ? 52 : 62, right = 16, top = 20, bottom = 26, gap = 44;
   const low = h - bottom, split = top + Math.round((low - top - gap) * .6), second = split + gap;
@@ -572,15 +572,16 @@ function plotFirst(canvas, { start, height, tip, seconds, real, started }) {
   const X = t => left + (w - left - right) * (t - birth) / (end - birth), Y = v => top + (split - top) * (1 - v / max), R = v => second + (low - second) * (1 - v / high);
   const zone = { timeZone: "Asia/Tokyo" }, day = t => new Date(t * 1000).toLocaleDateString("en-US", { ...zone, month: "short", day: "numeric" });
   const clock = t => new Date(t * 1000).toLocaleTimeString("en-GB", { ...zone, hour: "2-digit", minute: "2-digit" });
-  // By the calendar: the date of block 0 is day 0, the next date is day 1.
-  const date = t => Math.floor((t + 9 * 3600) / 86400), dayNumber = t => date(t) - date(birth);
+  // By the calendar in Tokyo: the date of block 0 is day 1, the next date is day 2.
+  const dayNumber = t => date(t) - date(birth) + 1;
   g.font = "12px system-ui, sans-serif"; g.lineWidth = 1;
   const rule = (y, text) => { g.strokeStyle = "#2d3150"; g.beginPath(); g.moveTo(left, Math.round(y) + .5); g.lineTo(w - right, Math.round(y) + .5); g.stroke(); g.fillStyle = "#9aa0b8"; g.textAlign = "right"; g.fillText(text, left - 8, y + 4); };
   for (let v = 0; v <= max; v += step) rule(Y(v), num(v / COIN));
   for (const v of [0, 20, 40, 60, 80]) rule(R(v * COIN), v);
   g.textAlign = "left"; g.fillStyle = "#9aa0b8"; g.fillText("GEM per block", left, second - 9);
   g.textAlign = "center";
-  for (let d = 0; d <= 30; d += tiny ? 15 : narrow ? 10 : 5) { const x = X(birth + d * 86400); g.fillText(day(birth + d * 86400), Math.min(w - right - 14, x), h - 6); }
+  for (let d = 0; d < 30; d += tiny ? 15 : narrow ? 10 : 5) g.fillText(day(birth + d * 86400), X(birth + d * 86400), h - 6);
+  g.fillText(day(end), w - right - 14, h - 6);
   const line = (from, to, y, colour, dashed) => {
     if (to <= from) return;
     g.beginPath(); for (let i = 0; i <= 200; i++) { const at = from + (to - from) * i / 200; i ? g.lineTo(X(at), y(at)) : g.moveTo(X(at), y(at)); }
