@@ -176,3 +176,28 @@ table.list .r { text-align: right; }
 }
 .badge.bad { background: #5a1f2a; color: #ff9aa8; }
 .cards4 .v.small-v { font-size: 16px; line-height: 1.35; }
+
+/* Rewards */
+.plot { margin-top: 14px; }
+.plot canvas { margin-top: 10px; touch-action: pan-y; }
+.ranges { display: flex; gap: 8px; margin-top: 22px; }
+.ranges button { border: 1px solid var(--line); background: var(--card); color: var(--dim); border-radius: 5px; padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+.ranges button:hover { color: #fff; }
+.ranges button.on { background: var(--gem); border-color: var(--gem); color: #fff; }
+@media (max-width: 1220px) { nav a { padding: 0 14px; } nav a span { display: none; } }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 14.5px; }
+.legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; margin-right: 8px; vertical-align: middle; }
+
+/* Holders */
+.holders .n { width: 44px; } .holders .b { width: 24%; } .holders .s { width: 17%; }
+.part { height: 3px; margin-top: 5px; background: var(--card2); border-radius: 2px; overflow: hidden; }
+.part i { display: block; height: 100%; margin-left: auto; background: var(--gem); }
+@media (max-width: 600px) { .holders .n { width: 30px; } .holders .b { width: 27%; } .holders .s { width: 21%; } .holders .badge { display: block; width: fit-content; margin-top: 3px; } }
+.cards5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) { .cards5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards5 .card:last-child { grid-column: span 2; } }
+
+/* Difficulty and halving */
+.label .side button { border: 0; background: none; padding: 0 2px; font: inherit; font-size: 13px; color: var(--link); cursor: pointer; }
+.label .side button.on { color: var(--text); cursor: default; }
+.bar span { position: absolute; inset: 0; text-align: center; line-height: 26px; font-size: 15px; }
+@media (max-width: 600px) { .label:has(#pace-title) { text-align: left; } }
