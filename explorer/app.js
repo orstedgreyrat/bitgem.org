@@ -378,13 +378,16 @@ async function block(id, page) {
 
 /* ---------- Transaction ---------- */
 
+/** ML-DSA-44, and for a vault SLH-DSA too. */
+const safe = i => i.signature === "ML-DSA-44" || i.signature === "ML-DSA-44 + SLH-DSA";
+
 function txBox(t, me) {
   const ins = t.coinbase
     ? `<div class="io"><span>Coinbase <span class="sig">New coins of this block</span></span><span class="amt">${gem(t.value)} <span class="unit">GEM</span></span></div>`
     : t.settlement
     ? `<div class="io"><span>Payouts <span class="sig">Daily rewards of validators, and GEM moved out of contract accounts</span></span><span class="amt">${gem(t.value)} <span class="unit">GEM</span></span></div>`
     : t.ins.map(i => `<div class="io ${me && i.address === me ? "me" : ""}"><span class="addr">${i.address ? `<a href="#/address/${esc(i.address)}">${esc(i.address)}</a>` : `<a href="#/tx/${esc(i.prevTx)}">${cut(i.prevTx)}:${i.prevN}</a>`}
-        <span class="sig">${i.signature === "ML-DSA-44" ? `<span class="badge">ML-DSA-44</span> quantum-resistant signature · ${num(i.witnessBytes)} bytes` : esc(i.signature)}</span></span>
+        <span class="sig">${safe(i) ? `<span class="badge">${esc(i.signature)}</span> quantum-resistant ${i.signature.includes("+") ? "signatures" : "signature"} · ${num(i.witnessBytes)} bytes` : esc(i.signature)}</span></span>
         <span class="amt">${gem(i.value)} <span class="unit">GEM</span></span></div>`).join("");
   const outs = t.outs.map(o => `<div class="io ${me && o.address === me ? "me" : ""}"><span class="addr">${o.kind === "call" ? `<a href="#/account/${esc(o.address)}">${esc(o.address)}</a><span class="sig"><span class="badge">Contract call</span></span>` : o.address ? `<a href="#/address/${esc(o.address)}">${esc(o.address)}</a>` : o.kind === "data" ? `<span class="dim">OP_RETURN data</span>` : `<span class="dim">${esc(o.kind)}</span>`}
       ${o.kind === "call" ? "" : o.spentBy ? `<span class="sig">Spent in <a href="#/tx/${o.spentBy}">${cut(o.spentBy)}</a></span>` : o.address ? `<span class="sig">Unspent</span>` : ""}${o.kind === "stake" ? ` <span class="sig"><span class="badge">Locked stake</span></span>` : ""}</span>
@@ -402,7 +405,7 @@ function txBox(t, me) {
 
 async function tx(id) {
   const t = await api("tx/" + encodeURIComponent(id));
-  const signed = t.ins.filter(i => i.signature === "ML-DSA-44").length;
+  const signed = t.ins.filter(safe).length;
   view.innerHTML = `
   <div class="page-head"><h1>Transaction</h1><div class="copy">${copyable(t.id)}</div></div>
   <div class="facts">
@@ -413,7 +416,7 @@ async function tx(id) {
     ${rows([["Fee", t.coinbase ? "None, this pays the miner" : t.settlement ? "None, the block makes it" : t.stake ? "Not shown, this pays a stake back with its reward" : `${num(t.fee)} <span class="unit">ors</span> · ${gem(t.fee)} <span class="unit">GEM</span>`],
       ["Fee rate", t.coinbase || t.settlement || t.stake ? "—" : ratePill(t.rate)],
       ["Size", `${num(t.size)} B · virtual ${num(t.vsize)} vB`],
-      ["Signatures", t.coinbase ? "None, new coins" : t.settlement ? "None, the block pays out what contracts moved out" : signed === t.ins.length ? `<span class="badge">ML-DSA-44</span> ${signed} quantum-resistant` : `${signed} of ${t.ins.length} ML-DSA-44`]])}
+      ["Signatures", t.coinbase ? "None, new coins" : t.settlement ? "None, the block pays out what contracts moved out" : signed === t.ins.length ? [...new Set(t.ins.map(i => i.signature))].map(s => `<span class="badge">${esc(s)}</span>`).join(" ") + ` ${signed} quantum-resistant` : `${signed} of ${t.ins.length} quantum-resistant`]])}
   </div>
   <div id="call"></div>
   <div class="section"><h2>Inputs and outputs</h2></div>
