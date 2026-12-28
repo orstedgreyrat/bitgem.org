@@ -37,13 +37,34 @@ function ago(t) {
   const d = Math.round(s / 86400); return `${d} day${d === 1 ? "" : "s"} ago`;
 }
 const agoShort = t => ago(t).replace(" minutes", " min").replace(" minute", " min").replace(" hours", " h").replace(" hour", " h");
-// Every date and time of the explorer is in Tokyo time, 9 hours after UTC, and written 26/12/29 01:06.
-const tokyo = t => new Date((t + 9 * 3600) * 1000).toISOString();
-const ymd = t => tokyo(t).slice(2, 10).replaceAll("-", "/");
-const hm = t => tokyo(t).slice(11, 16);
+// Every date and time of the explorer is in one time zone, Tokyo unless the reader picks another below, and written 26/12/29 01:06.
+const ZONES = ["Asia/Tokyo", "UTC", "Asia/Seoul", "Asia/Shanghai", "Asia/Singapore", "Asia/Jakarta", "Asia/Kolkata", "Asia/Dubai", "Europe/Moscow", "Europe/Istanbul", "Europe/Berlin", "Europe/London", "America/Sao_Paulo", "America/New_York", "America/Chicago", "America/Los_Angeles", "Australia/Sydney"];
+const OWN = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+let zone = ZONES[0], zoneClock, zoneHours;
+function setZone(id) {
+  try { zoneClock = new Intl.DateTimeFormat("en-US", { timeZone: id, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" }); zone = id; }
+  catch { zoneClock = null; zone = "UTC"; }
+  zoneHours = new Map();
+}
+/** The seconds the zone is ahead of UTC at a time: summer time makes it differ over the year. */
+function ahead(t) {
+  const hour = Math.floor(t / 900);
+  if (!zoneHours.has(hour)) {
+    const p = zoneClock ? Object.fromEntries(zoneClock.formatToParts(new Date(hour * 900000)).map(x => [x.type, +x.value])) : null;
+    zoneHours.set(hour, p ? Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) / 1000 - hour * 900 : 0);
+  }
+  return zoneHours.get(hour);
+}
+const placeOf = id => id.split("/").pop().replaceAll("_", " "), place = () => placeOf(zone);
+let saved = null;
+try { saved = localStorage.getItem("zone"); } catch { }
+setZone(saved || ZONES[0]);
+const local = t => new Date((t + ahead(t)) * 1000).toISOString();
+const ymd = t => local(t).slice(2, 10).replaceAll("-", "/");
+const hm = t => local(t).slice(11, 16);
 // Far ahead only the month is known; the year is whole there, so that nobody takes it for a day.
-const ym = t => tokyo(t).slice(0, 7).replace("-", "/");
-const when = t => `${ymd(t)} ${tokyo(t).slice(11, 19)} Tokyo`;
+const ym = t => local(t).slice(0, 7).replace("-", "/");
+const when = t => `${ymd(t)} ${local(t).slice(11, 19)} ${place()}`;
 const cut = (s, a = 8, b = 6) => s && s.length > a + b + 1 ? s.slice(0, a) + "…" + s.slice(-b) : s;
 const ratePill = r => `${rate(r)}<span class="unit">ors/vB</span>`;
 
@@ -77,6 +98,15 @@ function feeColour(r) { let i = 0; while (i < FEE_STEPS.length && r >= FEE_STEPS
 
 function go(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 window.addEventListener("hashchange", render);
+/** The time zones to pick from, below on every page. */
+function paintZones() {
+  const written = id => { const now = zone; setZone(id); const m = Math.round(ahead(Date.now() / 1000) / 60), text = m ? `UTC${m < 0 ? "-" : "+"}${Math.floor(Math.abs(m) / 60)}${m % 60 ? ":" + String(Math.abs(m) % 60).padStart(2, "0") : ""}` : "UTC"; setZone(now); return text; };
+  const option = (id, name) => `<option value="${esc(id)}"${id === zone ? " selected" : ""}>${esc(name)}${id === "UTC" ? "" : ` (${written(id)})`}</option>`;
+  const more = [OWN, zone].filter((id, i, all) => !ZONES.includes(id) && all.indexOf(id) === i);
+  $("#zone").innerHTML = [...ZONES, ...more].map(id => option(id, placeOf(id) + (id === OWN && id !== "UTC" ? ", your computer" : ""))).join("");
+  $("#zone").onchange = e => { setZone(e.target.value); try { localStorage.setItem("zone", zone); } catch { } const y = scrollY; render(); scrollTo(0, y); };
+}
+paintZones();
 document.addEventListener("DOMContentLoaded", () => {
   $("#search").addEventListener("submit", async e => {
     e.preventDefault();
@@ -222,7 +252,7 @@ function paintPace() {
     <div class="three">
       <div><div class="v">${gem(next, 6)} <span class="unit">GEM</span></div><div class="d">For the miner of block ${num(s.height + 1)}</div></div>
       <div><div class="v bad">▼ ${gem(Math.max(0, last - next), 6)}</div><div class="d">GEM less than block ${num(s.height)}</div></div>
-      <div><div class="v">${ymd(at)} ${hm(at)}</div><div class="d">Tokyo time. ${soon}</div></div>
+      <div><div class="v">${ymd(at)} ${hm(at)}</div><div class="d">${place()} time. ${soon}</div></div>
     </div>
     <div class="dim small" style="text-align:center;margin-top:10px">Smooth halving: the reward falls a little with every block</div>`;
     return;
@@ -281,10 +311,12 @@ function drawIncoming(canvas, history, room) {
   g.beginPath(); g.moveTo(left, Math.round(Y(0)) + .5); g.lineTo(w - right, Math.round(Y(0)) + .5); g.stroke();
   g.textAlign = "center";
   const every = [300, 600, 900, 1800, 3600].find(n => (w - left) / (span / n) >= 58) || 3600;
-  for (let t = Math.ceil(from / every) * every; t <= until; t += every) {
+  // Whole quarters and hours of the clock in the time zone.
+  const shift = ahead(until);
+  for (let t = Math.ceil((from + shift) / every) * every - shift; t <= until; t += every) {
     const x = Math.round(X(t)) + .5;
     g.beginPath(); g.moveTo(x, Y(0)); g.lineTo(x, Y(0) + 5); g.stroke();
-    const whole = t % 3600 === 0;
+    const whole = (t + shift) % 3600 === 0;
     g.font = (whole ? "700 " : "") + "12.5px system-ui, sans-serif"; g.fillStyle = whole ? "#9aa0b8" : "#6b7090";
     if (x > left + 14 && x < w - 16) g.fillText(hm(t), x, h - 6);
   }
@@ -306,7 +338,7 @@ function drawIncoming(canvas, history, room) {
     g.setLineDash([4, 3]); g.strokeStyle = "#c8cbd9"; g.lineWidth = 1;
     g.beginPath(); g.moveTo(Math.round(X(p.t)) + .5, top); g.lineTo(Math.round(X(p.t)) + .5, Y(0)); g.stroke(); g.setLineDash([]);
     g.beginPath(); g.arc(X(p.t), Y(p.v), 5, 0, 7); g.fillStyle = colour; g.fill(); g.strokeStyle = "#1d1f31"; g.lineWidth = 2; g.stroke();
-    showTip({ clientX: 0, clientY: 0 }, `<b>${hm(p.t)}</b> <span class="dim">Tokyo</span><div class="tip-row"><i style="background:${colour}"></i><span>${num(p.v)} <span class="unit">vB/s</span></span></div>`);
+    showTip({ clientX: 0, clientY: 0 }, `<b>${hm(p.t)}</b> <span class="dim">${place()}</span><div class="tip-row"><i style="background:${colour}"></i><span>${num(p.v)} <span class="unit">vB/s</span></span></div>`);
     // Beside the line, on the side that has room, and inside the chart.
     const x = r.left + X(p.t), wide = tipEl.offsetWidth;
     tipEl.style.left = Math.max(4, x - wide - 14 > r.left ? x - wide - 14 : Math.min(innerWidth - wide - 4, x + 14)) + "px";
@@ -444,7 +476,7 @@ async function rewards() {
   const [stake, real, start] = await Promise.all([api("validators").then(v => v.stake, () => null), api("holders").then(d => d.total, () => here.mined), api("start").catch(() => null)]);
   const time = h => s.tipTime + (h - s.height) * s.blockSeconds;
   const month = h => ym(time(h));
-  const year = h => tokyo(time(h)).slice(0, 4);
+  const year = h => local(time(h)).slice(0, 4);
   const share = v => Math.floor(10000 * v / MOST) / 100, big = v => num(v / COIN);
   const after = [1, 2, 4, 8, 12, 20, 30, 40, 60, 100].map(y => { const h = Math.round(y * 365.25 * 86400 / s.blockSeconds); return { h, ...planAt(h) }; });
   view.innerHTML = `<div class="page-head"><h1>Rewards and supply</h1></div>
@@ -470,7 +502,7 @@ async function rewards() {
     document.querySelectorAll("#ranges button").forEach(b => { const on = b.dataset.years === String(rewardYears); b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     const legend = $("#plot-legend");
     if (rewardYears === "days") {
-      legend.innerHTML = `<span><i style="background:${MINED}"></i>Coins mined</span><span><i style="background:${PAY}"></i>Reward per block for the miner</span><span><i style="background:${VALID}"></i>For validators</span><span class="dim">Dashed: expected. Tokyo time</span>`;
+      legend.innerHTML = `<span><i style="background:${MINED}"></i>Coins mined</span><span><i style="background:${PAY}"></i>Reward per block for the miner</span><span><i style="background:${VALID}"></i>For validators</span><span class="dim">Dashed: expected. ${place()} time</span>`;
       return plotFirst($("#plot"), { start, opened: s.network === "main" ? OPENED : 0, height: s.height, tip: s.tipTime, seconds: s.blockSeconds, real, started: !stake || stake.started });
     }
     legend.innerHTML = years;
@@ -491,7 +523,7 @@ function plotRewards(canvas, pts, last, now, time, marks, started) {
   canvas.style.height = narrow ? "280px" : "400px";
   const { g, w, h } = sharp(canvas), left = 44, right = 14, top = 18, bottom = 26;
   const X = b => left + (w - left - right) * b / last, Y = v => top + (h - top - bottom) * (1 - v);
-  const mined = q => q.mined / MOST, pay = q => minerPart(q.pay) / first, valid = q => q.pay / 10 / first, yearOf = b => +tokyo(time(b)).slice(0, 4);
+  const mined = q => q.mined / MOST, pay = q => minerPart(q.pay) / first, valid = q => q.pay / 10 / first, yearOf = b => +local(time(b)).slice(0, 4);
   g.font = "12px system-ui, sans-serif";
   g.lineWidth = 1;
   for (const v of [0, .25, .5, .75, 1]) {
@@ -546,7 +578,7 @@ const OPENED = 1798122600;
 /** The first 30 days, in GEM: the coins above, the reward of a block below. Two scales, so two charts over the same days. */
 function plotFirst(canvas, { start, opened, height, tip, seconds, real, started }) {
   const birth = start ? start.birth : tip - height * seconds, zero = Math.max(birth, opened); // the chart starts here
-  const narrow = innerWidth < 600, date = t => Math.floor((t + 9 * 3600) / 86400), end = (date(zero) + 30) * 86400 - 9 * 3600 - 1, until = Math.min(tip, end);
+  const narrow = innerWidth < 600, date = t => Math.floor((t + ahead(t)) / 86400), end = (date(zero) + 30) * 86400 - ahead(zero + 30 * 86400) - 1, until = Math.min(tip, end);
   canvas.style.height = narrow ? "420px" : "480px";
   const { g, w, h } = sharp(canvas), tiny = w < 310, left = narrow ? 52 : 62, right = 16, top = 20, bottom = 26, gap = 44;
   const low = h - bottom, split = top + Math.round((low - top - gap) * .6), second = split + gap;
@@ -566,7 +598,7 @@ function plotFirst(canvas, { start, opened, height, tip, seconds, real, started 
   const pay = b => b < 1 ? 0 : planAt(b - 1).pay;
   const most = mined(blockAt(end)), step = [2.5e4, 5e4, 1e5, 2e5, 2.5e5, 5e5, 1e6].map(n => n * COIN).find(n => most / n <= 6) || 1e6 * COIN, max = Math.ceil(most / step) * step, high = 80 * COIN;
   const X = t => left + (w - left - right) * (t - zero) / (end - zero), Y = v => top + (split - top) * (1 - v / max), R = v => second + (low - second) * (1 - v / high);
-  // By the calendar in Tokyo: the first date is day 1, the next date is day 2.
+  // By the calendar of the time zone: the first date is day 1, the next date is day 2.
   const dayNumber = t => date(t) - date(zero) + 1;
   g.font = "12px system-ui, sans-serif"; g.lineWidth = 1;
   const rule = (y, text) => { g.strokeStyle = "#2d3150"; g.beginPath(); g.moveTo(left, Math.round(y) + .5); g.lineTo(w - right, Math.round(y) + .5); g.stroke(); g.fillStyle = "#9aa0b8"; g.textAlign = "right"; g.fillText(text, left - 8, y + 4); };
@@ -610,7 +642,7 @@ function plotFirst(canvas, { start, opened, height, tip, seconds, real, started 
     const t = ahead ? at : Math.max(zero, times[b]); // a block that is there shows its own time
     g.strokeStyle = "#6b7090"; g.lineWidth = 1; g.beginPath(); g.moveTo(X(t), top); g.lineTo(X(t), split); g.moveTo(X(t), second); g.lineTo(X(t), low); g.stroke();
     dot(t, M(t), MINED); dot(t, R(minerPart(pay(b))), PAY);
-    showTip(e, `<b>${ymd(t)} ${hm(t)}</b><br><span class="dim">Tokyo time, day ${dayNumber(t)}</span><br>${ahead ? "About " : ""}${num(mined(b) / COIN)} GEM mined<br>${gem(minerPart(pay(b)), 2)} GEM per block for the miner<br><span class="dim">${ahead ? "Expected, about block" : "Block"} ${num(b)}${b === 0 && opened ? ", downloads open" : ""}</span>`);
+    showTip(e, `<b>${ymd(t)} ${hm(t)}</b><br><span class="dim">${place()} time, day ${dayNumber(t)}</span><br>${ahead ? "About " : ""}${num(mined(b) / COIN)} GEM mined<br>${gem(minerPart(pay(b)), 2)} GEM per block for the miner<br><span class="dim">${ahead ? "Expected, about block" : "Block"} ${num(b)}${b === 0 && opened ? ", downloads open" : ""}</span>`);
   };
 }
 
