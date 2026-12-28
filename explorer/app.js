@@ -122,7 +122,7 @@ async function home() {
   </div></section>
   <div class="grid">
     <div><div class="label">Transaction fees</div><div class="card" id="fees"></div></div>
-    <div><div class="label"><span id="pace-title"></span><span class="side" id="pace-tabs"><button data-tab="difficulty">difficulty</button> | <button data-tab="reward">reward</button></span></div><div class="card" id="pace"></div></div>
+    <div><div class="label"><span id="pace-title"></span><span class="side" id="pace-tabs"><button data-tab="difficulty">difficulty</button> | <button data-tab="halving">halving</button></span></div><div class="card" id="pace"></div></div>
     <div><div class="card"><div class="stat-title" style="text-align:center">Next block <span class="dim small" id="next-info"></span></div>
       <div class="goggles" id="goggles"><canvas></canvas><div class="empty" hidden>The next block is empty: no payments are waiting</div></div></div></div>
     <div><div class="card" id="stats"></div></div>
@@ -200,14 +200,14 @@ function paintHome() {
 
 let paceTab = "difficulty";
 function paintPace() {
-  const s = summary, reward = paceTab === "reward";
-  $("#pace-title").textContent = reward ? "Next block reward" : "Difficulty adjustment";
+  const s = summary, halving = paceTab === "halving";
+  $("#pace-title").textContent = halving ? "Halving, next block" : "Difficulty adjustment";
   document.querySelectorAll("#pace-tabs button").forEach(b => { const on = b.dataset.tab === paceTab; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   const sinceTip = s.tipTime ? Math.max(0, now() - s.tipTime) : 0, p = s.pace, part = Math.min(100, sinceTip / s.blockSeconds * 100), change = p.change * 100;
   const wait = Math.ceil((s.blockSeconds - sinceTip) / 60);
   const soon = wait > 0 ? `In ~${wait} minute${wait === 1 ? "" : "s"}` : "Any moment";
   const bar = `<div class="bar" title="Time since the last block, against ${s.blockSeconds / 60} minutes"><i style="width:${part.toFixed(1)}%"></i>${part >= 100 ? "" : `<b style="left:calc(${part.toFixed(1)}% - 4px)"></b>`}</div>`;
-  if (reward) {
+  if (halving) {
     const last = s.height ? minerPart(planAt(s.height - 1).pay) : 0, next = minerPart(planAt(s.height).pay);
     // When it is expected; once that has passed, now.
     const at = new Date(Math.max(s.tipTime + s.blockSeconds, now()) * 1000), zone = { timeZone: "Asia/Tokyo" };
@@ -219,7 +219,7 @@ function paintPace() {
       <div><div class="v bad">▼ ${gem(Math.max(0, last - next), 6)}</div><div class="d">GEM less than block ${num(s.height)}</div></div>
       <div><div class="v">${when}</div><div class="d">Tokyo time. ${soon}</div></div>
     </div>
-    <div class="dim small" style="text-align:center;margin-top:10px">The reward falls a little with every block. There is no sudden halving</div>`;
+    <div class="dim small" style="text-align:center;margin-top:10px">Smooth halving: the reward falls a little with every block</div>`;
     return;
   }
   $("#pace").innerHTML = `
