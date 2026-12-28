@@ -551,7 +551,7 @@ function plotRewards(canvas, pts, last, now, time, marks, started) {
 function plotFirst(canvas, { birth, height, tip, seconds, real, started }) {
   const narrow = innerWidth < 600, end = birth + 30 * 86400, until = Math.min(tip, end);
   canvas.style.height = narrow ? "420px" : "480px";
-  const { g, w, h } = sharp(canvas), left = narrow ? 52 : 62, right = 16, top = 20, bottom = 26, gap = 44;
+  const { g, w, h } = sharp(canvas), tiny = w < 310, left = narrow ? 52 : 62, right = 16, top = 20, bottom = 26, gap = 44;
   const low = h - bottom, split = top + Math.round((low - top - gap) * .6), second = split + gap;
   // The blocks so far are spread evenly over their time, those to come follow at the usual pace.
   const blockAt = t => t <= tip ? Math.max(0, Math.round(height * (t - birth) / Math.max(1, tip - birth))) : height + Math.round((t - tip) / seconds);
@@ -568,7 +568,7 @@ function plotFirst(canvas, { birth, height, tip, seconds, real, started }) {
   for (const v of [0, 20, 40, 60, 80]) rule(R(v * COIN), v);
   g.textAlign = "left"; g.fillStyle = "#9aa0b8"; g.fillText("GEM per block", left, second - 9);
   g.textAlign = "center";
-  for (let d = 0; d <= 30; d += narrow ? 10 : 5) { const x = X(birth + d * 86400); g.fillText(day(birth + d * 86400), Math.min(w - right - 14, x), h - 6); }
+  for (let d = 0; d <= 30; d += tiny ? 15 : narrow ? 10 : 5) { const x = X(birth + d * 86400); g.fillText(day(birth + d * 86400), Math.min(w - right - 14, x), h - 6); }
   const line = (from, to, y, colour, dashed) => {
     if (to <= from) return;
     g.beginPath(); for (let i = 0; i <= 60; i++) { const at = from + (to - from) * i / 60; i ? g.lineTo(X(at), y(at)) : g.moveTo(X(at), y(at)); }
@@ -586,12 +586,12 @@ function plotFirst(canvas, { birth, height, tip, seconds, real, started }) {
   dot(birth, R(0), PAY);
   if (tip < end) {
     dot(until, M(until), MINED); say(`Now ${num(real / COIN)} GEM${narrow ? "" : `, block ${num(height)}`}`, X(until) + (X(until) < w * .5 ? 12 : -12), M(until) + (X(until) < w * .5 ? 12 : -8), X(until) < w * .5 ? "left" : "right");
-    dot(until, P(until), PAY); say(`Now ${gem(minerPart(pay(height)), 2)} GEM`, Math.min(X(until) + 2, w - right - 190), P(until) + 20);
+    dot(until, P(until), PAY); say(`Now ${gem(minerPart(pay(height)), 2)} GEM`, Math.min(X(until) + 2, w - right - (tiny ? 150 : 190)), P(until) + 20);
     if (!started) { dot(until, R(0), VALID); say(`${gem(pay(height) / 10, 2)} GEM${narrow ? ", once active" : " for validators, once they are active"}`, X(until) + 12, V(until) - 8); }
   }
   const last = blockAt(end);
-  dot(end - 1, M(end), MINED); say(`${tip < end ? "About " : ""}${num(tip < end ? Math.round(most / COIN / 1000) * 1000 : most / COIN)} GEM on day 30`, X(end) - 12, M(end) - 8, "right");
-  dot(end - 1, P(end), PAY); say(`${gem(minerPart(pay(last)), 2)} GEM`, X(end) - 4, P(end) + 20, "right");
+  dot(end - 1, M(end), MINED); say(`${tip < end ? "About " : ""}${num(tip < end ? Math.round(most / COIN / 1000) * 1000 : most / COIN)} GEM${tiny ? "" : " on day 30"}`, X(end) - 12, M(end) - 8, "right");
+  dot(end - 1, P(end), PAY); if (!tiny || until > end - 1 || X(until) < w * .4) say(`${gem(minerPart(pay(last)), 2)} GEM`, X(end) - 4, P(end) + 20, "right");
   const picture = g.getImageData(0, 0, canvas.width, canvas.height);
   const clear = () => { g.putImageData(picture, 0, 0); hideTip(); };
   canvas.onpointerleave = clear;
