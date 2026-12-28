@@ -562,6 +562,8 @@ function plotFirst(canvas, { birth, height, tip, seconds, real, started }) {
   const most = mined(blockAt(end)), step = [2.5e4, 5e4, 1e5, 2e5, 2.5e5, 5e5, 1e6].map(n => n * COIN).find(n => most / n <= 6) || 1e6 * COIN, max = Math.ceil(most / step) * step, high = 80 * COIN;
   const X = t => left + (w - left - right) * (t - birth) / (end - birth), Y = v => top + (split - top) * (1 - v / max), R = v => second + (low - second) * (1 - v / high);
   const day = t => new Date(t * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  // By the calendar: the date of block 0 is day 0, the next date is day 1.
+  const midnight = t => new Date(t * 1000).setHours(0, 0, 0, 0), dayNumber = t => Math.round((midnight(t) - midnight(birth)) / 864e5);
   g.font = "12px system-ui, sans-serif"; g.lineWidth = 1;
   const rule = (y, text) => { g.strokeStyle = "#2d3150"; g.beginPath(); g.moveTo(left, Math.round(y) + .5); g.lineTo(w - right, Math.round(y) + .5); g.stroke(); g.fillStyle = "#9aa0b8"; g.textAlign = "right"; g.fillText(text, left - 8, y + 4); };
   for (let v = 0; v <= max; v += step) rule(Y(v), num(v / COIN));
@@ -602,7 +604,7 @@ function plotFirst(canvas, { birth, height, tip, seconds, real, started }) {
     const t = Math.max(birth, Math.min(end, birth + (end - birth) * (x - left) / (w - left - right))), b = blockAt(t), ahead = b > height;
     g.strokeStyle = "#6b7090"; g.lineWidth = 1; g.beginPath(); g.moveTo(X(t), top); g.lineTo(X(t), split); g.moveTo(X(t), second); g.lineTo(X(t), low); g.stroke();
     dot(t, M(t), MINED); dot(t, R(minerPart(pay(b))), PAY);
-    showTip(e, `<b>${new Date(t * 1000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</b><br>${ahead ? "About " : ""}${num(mined(b) / COIN)} GEM mined<br>${gem(minerPart(pay(b)), 2)} GEM per block for the miner<br><span class="dim">${ahead ? "Expected, about block" : "Block"} ${num(b)}, day ${Math.floor((t - birth) / 86400)}</span>`);
+    showTip(e, `<b>${new Date(t * 1000).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</b><br>${ahead ? "About " : ""}${num(mined(b) / COIN)} GEM mined<br>${gem(minerPart(pay(b)), 2)} GEM per block for the miner<br><span class="dim">${ahead ? "Expected, about block" : "Block"} ${num(b)}, day ${dayNumber(t)}</span>`);
   };
 }
 
