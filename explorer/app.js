@@ -137,6 +137,9 @@ async function home() {
   }, 3000);
 }
 
+// Dollars for a GEM. There is no market price yet.
+const PRICE = 0;
+
 function paintHome() {
   const s = summary;
   const sinceTip = s.tipTime ? Math.max(0, now() - s.tipTime) : 0;
@@ -164,7 +167,7 @@ function paintHome() {
   const f = s.fees, typ = v => { const o = Math.ceil(v * s.typicalVSize); return o < 100000 ? `${num(o)} ors` : `${short(o)} GEM`; };
   $("#fees").innerHTML = `
     <div class="priority"><span>No Priority</span><i></i><div><span>Low Priority</span><span>Medium Priority</span><span>High Priority</span></div></div>
-    <div class="fees4">${[f.none, f.low, f.medium, f.high].map((v, i) => `${i === 1 ? "<i></i>" : ""}<div><div class="v">${ratePill(v)}</div><div class="g" title="The fee of a usual payment, ${num(s.typicalVSize)} vB">${typ(v)}</div></div>`).join("")}</div>`;
+    <div class="fees4">${[f.none, f.low, f.medium, f.high].map((v, i) => `${i === 1 ? "<i></i>" : ""}<div><div class="v">${ratePill(v)}</div><div class="g" title="A usual payment of ${num(s.typicalVSize)} vB: ${typ(v)}. GEM has no market price yet.">$${(Math.ceil(v * s.typicalVSize) / COIN * PRICE).toFixed(2)}</div></div>`).join("")}</div>`;
 
   paintPace();
 
